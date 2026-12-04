@@ -3068,6 +3068,9 @@ function abandonMission(){CS.on=false;cine=false;try{P2cleanup()}catch(e){}try{s
  let armed=0,tmr=null;const dis=()=>{armed=0;b.textContent='ABANDON MISSION'};
  b.onclick=()=>{if(!armed){armed=1;b.textContent='TAP AGAIN TO ABANDON';clearTimeout(tmr);tmr=setTimeout(dis,3000);return}dis();abandonMission()};
  setInterval(()=>{const show=missionActive()&&paused;b.style.display=show?'':'none';if(!show&&armed)dis()},300)}catch(e){console.error('abandon ui',e)}})();
+/* ---- version label ---- */
+const GAME_VERSION='V 0.2.000';
+(function(){try{const m=document.getElementById('menu');if(!m)return;const v=document.createElement('div');v.id='mVer';v.textContent=GAME_VERSION;v.style.cssText='position:fixed;right:8px;bottom:4px;font:600 9px Barlow,system-ui,sans-serif;letter-spacing:.5px;color:#fff;opacity:.5;pointer-events:none;z-index:5';m.appendChild(v)}catch(e){console.error('ver',e)}})();
 /*SLOT_END*/
 
 /*MUSIC_BEGIN*/
