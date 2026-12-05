@@ -155,7 +155,7 @@ const S={v:1,pos:[0,0,8],yaw:0,claws:false,time:0,mission:0,unlocked:[],st:8};
 let atkT=0,atkArm=0,tap=null,hitQ=0,cl=null;function attack(){atkInput('tap')}
 let yaw=0,pitch=.38,dist=7.5,vel=new THREE.Vector3(),ground=true,faceA=0,clawsT=0,walkT=0,paused=true,saveT=0;
 function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.opacity=0,1600)}
-let KEYB='wfg_save_v1_bak'+SUF;const SKEYS=['mu','team','v','pos','yaw','claws','time','mission','unlocked','st','inv','fb','hp','wlc','luke','at','q','m6','spy','spyMsg','m7','m7ck','brMsg','brCh','m7sp','lkTalk'];
+let KEYB='wfg_save_v1_bak'+SUF;const SKEYS=['mu','team','v','pos','yaw','claws','time','mission','unlocked','st','inv','fb','hp','wlc','luke','at','q','m6','spy','spyMsg','m7','m7ck','brMsg','brCh','m7sp'];
 function okSave(d){return !!d&&typeof d==='object'&&d.v===1&&Number.isFinite(d.st)&&d.st>=0&&d.st<=13&&Array.isArray(d.pos)&&d.pos.length===3&&d.pos.every(Number.isFinite)&&Number.isFinite(d.yaw===undefined?0:d.yaw)}
 function stamp(t){const e=$('mSaved');if(e)e.textContent=t?'Autosaved '+new Date(t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · this browser':''}
 function save(quiet){if(quiet&&!started)return;try{if(typeof unlProg==='function')unlProg()}catch(e){}try{packSave()}catch(e){console.error('packSave',e)}try{S.pos=[P.position.x,P.position.y,P.position.z];S.yaw=yaw;S.at=Date.now();let j;try{j=JSON.stringify(S)}catch(e){const q0=S.q;S.q=null;j=JSON.stringify(S);S.q=q0}let old=null;try{old=localStorage.getItem(KEY)}catch(e){}
@@ -3737,10 +3737,6 @@ function m7Tick(dt){if(!M7.on||CS.on)return;m7LukeTick(dt);m7KnockTick(dt);dodge
 /* ---- journal: completed missions ---- */
 (function(){const _jh=qmJournalHTML;qmJournalHTML=function(){let h=_jh();const L=[];if(S.m6===2)L.push(['FRIENDLY NEIGHBORHOOD','Completed. Spider-Man and the Avengers know what you saw.']);if(S.m7===2)L.push(['THE GREEN GIANT','Completed. The Hulk is down and Bruce Banner is alive. Luke Cage is a permanent ally.']);
  if(L.length)h+='<h4>COMPLETED MISSIONS</h4>'+L.map(m=>'<div class="qj main"><div class="qh"><span class="qcat main">MAIN QUEST</span><em>COMPLETED</em></div><b>'+m[0]+'</b><p>'+m[1]+'</p></div>').join('');return h}})();
-/* ---- Luke: first call after the Hulk is a short ally exchange ---- */
-(function(){const _cl=callLuke;callLuke=function(){if(S.m7===2&&!S.lkTalk&&S.luke&&!(cine||CS.on||uiOpen||paused||P2.lcd>0||grabbed)){P2.lcd=8;const c=frontShot();
- S.lkTalk=1;cs([{cam:c,cap:'Logan calls Luke Cage.'},{cam:c,say:['LUKE','“Wolverine. Hell of a day. You holding up?”']},{cam:c,say:['LOGAN','“Been worse. Thanks for having my back out there.”']},{cam:c,say:['LUKE','“Anytime. We’re not best friends, Logan. We’re allies. That’s better. Allies show up.”']},{cam:c,say:['LOGAN','“Yeah. I can work with that.”']}],null);return}
- return _cl.apply(this,arguments)}})();
 
 
 (function(){try{const b=document.createElement('button');b.className='btn';b.id='bD';b.textContent='DODGE';b.style.cssText='right:178px;bottom:calc(env(safe-area-inset-bottom,0px) + 34px);width:62px;height:62px;display:none';$('hud').appendChild(b);b.addEventListener('pointerdown',e=>{e.preventDefault();doDodge()});
@@ -3790,7 +3786,7 @@ function abandonMission(){CS.on=false;cine=false;try{P2cleanup()}catch(e){}try{s
  b.onclick=()=>{if(!armed){armed=1;b.textContent='TAP AGAIN TO ABANDON';clearTimeout(tmr);tmr=setTimeout(dis,3000);return}dis();abandonMission()};
  setInterval(()=>{const show=missionActive()&&paused;b.style.display=show?'':'none';if(!show&&armed)dis()},300)}catch(e){console.error('abandon ui',e)}})();
 /* ---- version label ---- */
-const GAME_VERSION='V 0.2.005';
+const GAME_VERSION='V 0.2.006';
 (function(){try{const m=document.getElementById('menu');if(!m)return;const v=document.createElement('div');v.id='mVer';v.textContent=GAME_VERSION;v.style.cssText='position:fixed;right:8px;bottom:4px;font:600 9px Barlow,system-ui,sans-serif;letter-spacing:.5px;color:#fff;opacity:.5;pointer-events:none;z-index:5';m.appendChild(v)}catch(e){console.error('ver',e)}})();
 /*SLOT_END*/
 
