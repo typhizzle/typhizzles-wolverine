@@ -3738,11 +3738,8 @@ function m7Tick(dt){if(!M7.on||CS.on)return;m7LukeTick(dt);m7KnockTick(dt);dodge
 (function(){const _jh=qmJournalHTML;qmJournalHTML=function(){let h=_jh();const L=[];if(S.m6===2)L.push(['FRIENDLY NEIGHBORHOOD','Completed. Spider-Man and the Avengers know what you saw.']);if(S.m7===2)L.push(['THE GREEN GIANT','Completed. The Hulk is down and Bruce Banner is alive. Luke Cage is a permanent ally.']);
  if(L.length)h+='<h4>COMPLETED MISSIONS</h4>'+L.map(m=>'<div class="qj main"><div class="qh"><span class="qcat main">MAIN QUEST</span><em>COMPLETED</em></div><b>'+m[0]+'</b><p>'+m[1]+'</p></div>').join('');return h}})();
 /* ---- Luke: first call after the Hulk is a short ally exchange ---- */
-const LKC=[{k:'reassure',t:'“Been worse. Thanks for having my back out there.”',r:['“Anytime. We’re not best friends, Logan. We’re allies. That’s better. Allies show up.”']},
- {k:'honest',t:'“Banner’s going to be a problem again someday.”',r:['“Maybe. When he is, we handle it together. And we handle it gentler.”']},
- {k:'rude',t:'“I didn’t ask for backup.”',r:['“Noted.”','“I’ll keep showing up anyway.”']}];
 (function(){const _cl=callLuke;callLuke=function(){if(S.m7===2&&!S.lkTalk&&S.luke&&!(cine||CS.on||uiOpen||paused||P2.lcd>0||grabbed)){P2.lcd=8;const c=frontShot();
- cs([{cam:c,cap:'Logan calls Luke Cage.'},{cam:c,say:['LUKE','“Wolverine. Hell of a day. You holding up?”']},{cam:c,dur:1e9,do(){qdAsk('LUKE CAGE','“…You holding up?”',LKC,i=>{const o=LKC[i];S.lkTalk=o.k;CS.beats.splice(CS.i+1,0,{cam:c,say:['LOGAN',o.t]},...o.r.map(t=>({cam:c,say:['LUKE',t]})));csNext()})}}],null);return}
+ S.lkTalk=1;cs([{cam:c,cap:'Logan calls Luke Cage.'},{cam:c,say:['LUKE','“Wolverine. Hell of a day. You holding up?”']},{cam:c,say:['LOGAN','“Been worse. Thanks for having my back out there.”']},{cam:c,say:['LUKE','“Anytime. We’re not best friends, Logan. We’re allies. That’s better. Allies show up.”']},{cam:c,say:['LOGAN','“Yeah. I can work with that.”']}],null);return}
  return _cl.apply(this,arguments)}})();
 
 
@@ -3793,7 +3790,7 @@ function abandonMission(){CS.on=false;cine=false;try{P2cleanup()}catch(e){}try{s
  b.onclick=()=>{if(!armed){armed=1;b.textContent='TAP AGAIN TO ABANDON';clearTimeout(tmr);tmr=setTimeout(dis,3000);return}dis();abandonMission()};
  setInterval(()=>{const show=missionActive()&&paused;b.style.display=show?'':'none';if(!show&&armed)dis()},300)}catch(e){console.error('abandon ui',e)}})();
 /* ---- version label ---- */
-const GAME_VERSION='V 0.2.004';
+const GAME_VERSION='V 0.2.005';
 (function(){try{const m=document.getElementById('menu');if(!m)return;const v=document.createElement('div');v.id='mVer';v.textContent=GAME_VERSION;v.style.cssText='position:fixed;right:8px;bottom:4px;font:600 9px Barlow,system-ui,sans-serif;letter-spacing:.5px;color:#fff;opacity:.5;pointer-events:none;z-index:5';m.appendChild(v)}catch(e){console.error('ver',e)}})();
 /*SLOT_END*/
 
