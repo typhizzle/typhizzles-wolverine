@@ -155,7 +155,7 @@ const S={v:1,pos:[0,0,8],yaw:0,claws:false,time:0,mission:0,unlocked:[],st:8};
 let atkT=0,atkArm=0,tap=null,hitQ=0,cl=null;function attack(){atkInput('tap')}
 let yaw=0,pitch=.38,dist=7.5,vel=new THREE.Vector3(),ground=true,faceA=0,clawsT=0,walkT=0,paused=true,saveT=0;
 function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.opacity=0,1600)}
-let KEYB='wfg_save_v1_bak'+SUF;const SKEYS=['mu','team','v','pos','yaw','claws','time','mission','unlocked','st','inv','fb','hp','wlc','luke','at','q','m6','spy','spyMsg','m7','m7ck','brMsg'];
+let KEYB='wfg_save_v1_bak'+SUF;const SKEYS=['mu','team','v','pos','yaw','claws','time','mission','unlocked','st','inv','fb','hp','wlc','luke','at','q','m6','spy','spyMsg','m7','m7ck','brMsg','brCh','m7sp'];
 function okSave(d){return !!d&&typeof d==='object'&&d.v===1&&Number.isFinite(d.st)&&d.st>=0&&d.st<=13&&Array.isArray(d.pos)&&d.pos.length===3&&d.pos.every(Number.isFinite)&&Number.isFinite(d.yaw===undefined?0:d.yaw)}
 function stamp(t){const e=$('mSaved');if(e)e.textContent=t?'Autosaved '+new Date(t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · this browser':''}
 function save(quiet){if(quiet&&!started)return;try{if(typeof unlProg==='function')unlProg()}catch(e){}try{packSave()}catch(e){console.error('packSave',e)}try{S.pos=[P.position.x,P.position.y,P.position.z];S.yaw=yaw;S.at=Date.now();let j;try{j=JSON.stringify(S)}catch(e){const q0=S.q;S.q=null;j=JSON.stringify(S);S.q=q0}let old=null;try{old=localStorage.getItem(KEY)}catch(e){}
@@ -3677,10 +3677,14 @@ function m7Spider(){M7.ph='cut';const R=HK.root.position,bb=BRU;spyMk();M7F.mast
  const swing=(S,E,m,T,dip)=>(dt,t)=>{const u=Math.min(1,t/T),e=u<.5?2*u*u:1-2*(1-u)*(1-u),pt=spSwing(S,E,anchor(m),e,dip);sg.position.set(pt.x,pt.y,pt.z);const dx=E.x-S.x,dz=E.z-S.z;SPM.h=Math.atan2(dx,dz);sp.pose=carry?'carry':'air';sp.n.mv=0;
    web({x:pt.x,y:pt.y+2.3,z:pt.z},pt.A,u<1);spyAnim(dt);if(u>=1)web(pt,pt.A,false)};
  const sTalk=(t)=>({cam:[1.6,2.0,28.6,2.4,1.5,24.4],say:['SPIDER-MAN',t]});
+ const lgT=(t)=>({cam:[-5.4,2.4,24.2,1.2,1.6,24.8],say:['LOGAN',t]});
+ const SPC=[{k:'reassure',t:'“He’s a good man. It wasn’t him.”',r:[sTalk('“Yeah. He is. Thanks for not saying otherwise.”')]},{k:'honest',t:'“Just get him out of here, bub.”',r:[sTalk('“Right. Getting. Very much getting.”')]},{k:'rude',t:'“Your little green friend just wrecked my school. Take him and get lost.”',r:[sTalk('“Whoa. Okay. Heavy. Noted.”'),sTalk('“Remind me never to ask you to a barbecue.”')]}];
+ const spChoice={dur:1e9,do(){qdAsk('SPIDER-MAN','“…So. Are we good?”',SPC,i=>{const o=SPC[i];S.m7sp=o.k;CS.beats.splice(CS.i+1,0,lgT(o.t),...o.r.map(b=>Object.assign(b,{u:(dt)=>spyAnim(dt)})));csNext()})}};
  cs([{cam:[-2,3.2,19,8,16,55],dur:2.4,do:()=>{sg.position.set(S1.x,S1.y,S1.z);sp.pose='air';HK.root.visible=false;P.position.set(-2.0,H(-2,23),23);P.rotation.y=0;stand()},u:swing(S1,E1,mastA,2.4,6)},
   {cam:[-6,3.0,21,4,6,44],dur:1.8,u:swing(S2,E2,mastB,1.8,9)},
   Object.assign(sTalk('“Sorry about my little green friend here.”'),{do:()=>{sg.position.set(E2.x,0,E2.z);SPM.h=Math.atan2(R.x-E2.x,R.z-E2.z);sp.pose='guard';web(sg.position,sg.position,false);M7F.mast.forEach(m=>m.g.visible=false)},u:(dt)=>{spyAnim(dt)}}),
   Object.assign(sTalk('“He gets cranky sometimes. Usually when someone mentions a certain hammer-wielding friend of his.”'),{u:(dt)=>spyAnim(dt)}),
+  spChoice,
   {cam:[-1.2,2.5,18.8,1.8,2.2,23.4],say:['LUKE CAGE','“Yeah, we noticed.”']},
   Object.assign(sTalk('“Is he okay?”'),{u:(dt)=>spyAnim(dt)}),
   {cam:[-5.4,2.4,24.2,1.2,1.6,24.8],say:['LOGAN','“He’s alive.”']},
@@ -3701,11 +3705,19 @@ function endM7(){CS.on=false;cine=false;try{sg2()}catch(e){}m7Clean(true);P2clea
  setObj('Mission 7 complete. Luke Cage is now a permanent ally. Bruce Banner is in your phone.');try{save(true)}catch(e){}setTimeout(()=>setObj(''),9000)}
 function sg2(){SPM.ln.visible=false}
 /* ---- Bruce's apology text: arrives while you roam, read it in the PHONE ---- */
-const BR_TXT=[['BRUCE','“I owe you an apology. I let my anger get the better of me.”'],['LOGAN','“Don’t worry about it. Happens.”'],['BRUCE','“Not usually on that scale.”'],['LOGAN','“Yeah. I noticed.”']];
+const BR_OPEN=['BRUCE','“I owe you an apology. I let my anger get the better of me.”'];
+const BR_CH=[
+ {k:'reassure',t:'“Don’t worry about it. Happens.”',r:[['BRUCE','“Not usually on that scale.”'],['LOGAN','“Yeah. I noticed.”']]},
+ {k:'honest',t:'“Keep the big guy on a leash next time.”',r:[['BRUCE','“Fair. I’m working on it. Every day.”']]},
+ {k:'rude',t:'“Apology’s nice. You wrecked my school, bub. Who’s paying for the lawn?”',r:[['BRUCE','“...That’s fair. I’ll cover the damage. Send me the bill.”'],['BRUCE','“And Logan? I really am sorry.”']]}];
 function brMsgDeliver(){S.brMsg=1;toast('New message — Bruce Banner (open your PHONE)');try{save(true)}catch(e){}}
 let brP=null;
+function brMsgPick(i){S.brCh=BR_CH[i].k;try{save(true)}catch(e){}brMsgOpen()}
 function brMsgOpen(){closePhone();if(!brP){brP=mkEl('div','brm','panel');XPANELS.push(brP)}
- brP.innerHTML='<h3>MESSAGES</h3><div style="opacity:.75;margin-bottom:8px">Bruce Banner</div>'+BR_TXT.map(t=>'<p style="background:'+(t[0]==='BRUCE'?'rgba(255,255,255,.1)':'rgba(255,194,26,.22)')+';padding:8px 10px;border-radius:10px;margin:6px 0;'+(t[0]==='BRUCE'?'':'margin-left:22%')+'">'+t[1]+'</p>').join('')+'<button class="x" id="brmx">CLOSE</button>';
+ const bub=t=>'<p style="background:'+(t[0]==='BRUCE'?'rgba(255,255,255,.1)':'rgba(255,194,26,.22)')+';padding:8px 10px;border-radius:10px;margin:6px 0;'+(t[0]==='BRUCE'?'':'margin-left:22%')+'">'+t[1]+'</p>';
+ const ci=BR_CH.findIndex(o=>o.k===S.brCh);let th=[BR_OPEN];if(ci>=0)th=th.concat([['LOGAN',BR_CH[ci].t]],BR_CH[ci].r);
+ brP.innerHTML='<h3>MESSAGES</h3><div style="opacity:.75;margin-bottom:8px">Bruce Banner</div>'+th.map(bub).join('')+(ci<0?BR_CH.map((o,i)=>'<button data-r="'+i+'" style="display:block;width:100%;text-align:left;margin:6px 0;padding:9px;border-radius:10px;background:rgba(255,194,26,.18);color:#fff;border:1px solid rgba(255,194,26,.5);font:inherit">'+(i+1)+' · '+QTONE[o.k]+' — '+o.t+'</button>').join(''):'')+'<button class="x" id="brmx">CLOSE</button>';
+ brP.querySelectorAll('button[data-r]').forEach(bt=>bt.onclick=()=>brMsgPick(+bt.dataset.r));
  const x=document.getElementById('brmx');if(x)x.onclick=()=>{brP.style.display='none';uiOpen=0};uiOpen=1;brP.style.display='block';if(S.brMsg===1){S.brMsg=2;try{save(true)}catch(e){}}}
 function brMsgRow(){if(!(S.brMsg>=1))return;const l=document.getElementById('phl');if(!l||!l.insertBefore)return;const d=document.createElement('div');d.className='crow';d.innerHTML='<b>✉ Bruce Banner'+(S.brMsg===1?' <small>• new</small>':'')+'</b><div><button data-a="msg">READ</button></div>';l.insertBefore(d,l.firstChild);d.querySelector('button').onclick=brMsgOpen}
 CONTACTS.push({n:'Bruce Banner',sp:'BRUCE BANNER',ok:()=>S.m7===2,say:['“Logan. I’m doing better. Still keeping the big guy on a short leash.”','“If you need a scientist, I’m around. If you need the other guy… let’s hope you don’t.”'],no:['“Not yet, Logan. I need more time before I’m anywhere near a fight.”','“Give me a little while. The other guy and I are still talking things over.”']});
@@ -3771,7 +3783,7 @@ function abandonMission(){CS.on=false;cine=false;try{P2cleanup()}catch(e){}try{s
  b.onclick=()=>{if(!armed){armed=1;b.textContent='TAP AGAIN TO ABANDON';clearTimeout(tmr);tmr=setTimeout(dis,3000);return}dis();abandonMission()};
  setInterval(()=>{const show=missionActive()&&paused;b.style.display=show?'':'none';if(!show&&armed)dis()},300)}catch(e){console.error('abandon ui',e)}})();
 /* ---- version label ---- */
-const GAME_VERSION='V 0.2.002';
+const GAME_VERSION='V 0.2.003';
 (function(){try{const m=document.getElementById('menu');if(!m)return;const v=document.createElement('div');v.id='mVer';v.textContent=GAME_VERSION;v.style.cssText='position:fixed;right:8px;bottom:4px;font:600 9px Barlow,system-ui,sans-serif;letter-spacing:.5px;color:#fff;opacity:.5;pointer-events:none;z-index:5';m.appendChild(v)}catch(e){console.error('ver',e)}})();
 /*SLOT_END*/
 
