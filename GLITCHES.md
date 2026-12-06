@@ -79,3 +79,6 @@ Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29,
 - Five companion fighters with separate abilities. Jean/Wolverine bond choices (no forced romance).
 - Automated bot playthroughs finished the city mission with Storm, Cyclops, Spider-Man (partial) and Luke (partial) with no script errors. Intro -> select -> telepathy -> city start and save/load of the mission checkpoint tested with Luke.
 - Untested: real touch/controller input in this mission, companion ability balance and feel, Nightcrawler's mansion routine path in the live mansion, Deadpool/Trask/Nightcrawler in-game close-ups.
+
+## V 0.2.021
+- Deadpool: fixed shoulder/strap z-fighting (strap offset, buckle plates, shoulder pads), mirror-symmetric chest/abs facets, head ring count 10→16 so the face is symmetric and mask patches no longer sink into facets.
