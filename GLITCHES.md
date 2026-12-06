@@ -72,3 +72,10 @@ Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29,
 
 ## V 0.2.019
 - Xavier's office (Mission 7) now has a ceiling and a front wall (was open to the sky).
+
+## V 0.2.020 — Act III · Mission 1: The Blue Ghost
+- New mission: TV broadcast cinematic (Trask, Deadpool hijack, Nightcrawler chase footage), Xavier briefing, companion select (Jean required + one of Storm/Cyclops/Spider-Man/Luke; Hulk locked), telepathy scene, city mission, Deadpool goon ambush, return to the mansion, comedic reveal. Nightcrawler becomes a mansion resident (routines, teleport hops, talk lines).
+- New enemies: Mutant Hunters (3 tiers), Deadpool's goons (smg + bat), surveillance drones, Sentinel variants (armored, advanced), scanner towers, destructible street props.
+- Five companion fighters with separate abilities. Jean/Wolverine bond choices (no forced romance).
+- Automated bot playthroughs finished the city mission with Storm, Cyclops, Spider-Man (partial) and Luke (partial) with no script errors. Intro -> select -> telepathy -> city start and save/load of the mission checkpoint tested with Luke.
+- Untested: real touch/controller input in this mission, companion ability balance and feel, Nightcrawler's mansion routine path in the live mansion, Deadpool/Trask/Nightcrawler in-game close-ups.
