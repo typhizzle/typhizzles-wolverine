@@ -60,3 +60,6 @@ Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29,
 
 ## V 0.2.016
 - Regen 1.6 -> 2 HP/s (after 3s without damage). Hulk stage 1 ~8% harder. FOOD button + active food bonuses now visible in the Hulk fight (I key / pad food button already worked).
+
+## V 0.2.017
+- Luke nose shrunk to a tiny block. HUD (banner, bars, buttons) hidden during dialogue/cutscenes. Quest banner compact + left-aligned in landscape so it no longer covers the fight.
