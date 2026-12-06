@@ -28,11 +28,12 @@ Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29,
 
 ## Open — fix in the next version
 - **Invisible barrier near some props:** the player is blocked by a collision area around a few items (rocks etc.) that is bigger than, or has no, visible object. A solid should only exist where a visible item is. Reported on the Mission 7 front path (iPhone). Needs a sweep of all collision boxes vs. visible meshes.
-- **DODGE button overlaps the bottom dialogue caption** on a phone in portrait (seen while riding the bike with Spider-Man).
-- **"Mission 7 · 29 m" distance label is clipped at the left edge** in portrait.
+- ~~DODGE button overlaps the bottom caption~~ — fixed in V 0.2.011 (toasts moved up in portrait).
+- **"Mission 7 · 29 m" distance label is clipped at the left edge** in portrait (still open).
 - **Mission 7 cutscene (lab) — three notes from playtest:**
   1. Narrator/caption lines that "set the tone" aren't needed; the scene carries the tone on its own, so drop the narrator captions.
   2. Spider-Man can't be seen at the start of the scene; frame or place him so he's visible from the first shot.
   3. Luke Cage walks in place (legs animate, no movement) when the group walks out; he should actually move with the others.
 - **Luke Cage model:** nose looks odd; give him a normal nose.
 - **Mission numbering mismatch:** start menu says "Act II — Mission 2" while the quest banner says "Mission 7" for The Green Giant. DECIDED: use "Act II · Mission 2" style everywhere (menu, banner, journal, mission list); Act I missions become "Act I · Mission 1/2", Friendly Neighborhood "Act II · Mission 1".
+- V 0.2.011: four visible save files; portrait cutscene framing (wider + pulled back); HUD de-overlap in portrait and landscape (minimap moved right, location text hidden in portrait, quest banner, boss + Luke bars repositioned).

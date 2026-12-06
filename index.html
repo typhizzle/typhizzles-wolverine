@@ -1936,7 +1936,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.
   for(const dp of[.18,.36,.56,.78,1.0]){const t=camTry(Math.min(1.3,pitch+dp));if(t.e>best.e+.4){best=t;dpb=dp}if(best.e>=4.8)break}window.camDP=dpb}
  else if(!CS.on)window.camDP=Math.max(0,(window.camDP||0)-dt*.8);
  const cp=best.c;{const dc=cp.distanceTo(tgt),g=Math.max(best.g,Math.min(1,2.3/Math.max(.1,dc)));cp.set(tgt.x+(cp.x-tgt.x)*g,tgt.y+(cp.y-tgt.y)*g,tgt.z+(cp.z-tgt.z)*g)}
- cam.position.lerp(cp,1-Math.exp(-12*dt));cam.lookAt(tgt);if(CS.on){cam.position.copy(csClear(CS.cp,CS.cl,dt));cam.lookAt(CS.cl)}else CS.oc=0;{const wf=CS.on&&cam.aspect<.85?78:62;if(cam.fov!==wf){cam.fov=wf;cam.updateProjectionMatrix()}}clouds.position.set(cam.position.x,0,cam.position.z);clouds.rotation.y+=dt*.004;
+ cam.position.lerp(cp,1-Math.exp(-12*dt));cam.lookAt(tgt);if(CS.on){cam.position.copy(csClear(CS.cp,CS.cl,dt));if(cam.aspect<.85){const f=Math.min(96,2*Math.atan(.9/cam.aspect)*180/Math.PI),k=Math.max(1,Math.min(1.9,1.07/(Math.tan(f*Math.PI/360)*cam.aspect)));window.CSFOV=f;cam.position.set(CS.cl.x+(cam.position.x-CS.cl.x)*k,CS.cl.y+(cam.position.y-CS.cl.y)*k,CS.cl.z+(cam.position.z-CS.cl.z)*k)}cam.lookAt(CS.cl)}else CS.oc=0;{const wf=CS.on&&cam.aspect<.85?(window.CSFOV||78):62;if(cam.fov!==wf){cam.fov=wf;cam.updateProjectionMatrix()}}clouds.position.set(cam.position.x,0,cam.position.z);clouds.rotation.y+=dt*.004;
  sky.position.copy(cam.position);
  sun.position.set(P.position.x-60,P.position.y+50,P.position.z-40);sun.target.position.copy(P.position);
  if(window.M7SH>0){cam.position.x+=(Math.random()-.5)*M7SH;cam.position.y+=(Math.random()-.5)*M7SH*.7;cam.position.z+=(Math.random()-.5)*M7SH}
@@ -3771,6 +3771,33 @@ function bondHTML(){const L=BOND_CH.filter(c=>{try{return c.met()}catch(e){retur
   return '<div class="qj" style="border-left-color:'+col+'"><div class="qh"><b>'+c.n+'</b><em>'+bondLabel(v)+' · '+v+'</em></div><div style="height:8px;background:rgba(255,255,255,.14);border-radius:5px;overflow:hidden"><div style="width:'+v+'%;height:100%;background:'+col+'"></div></div>'+(b.r!==null&&b.r!==undefined?'<div style="margin-top:6px;font-size:12px;opacity:.85">♥ Romance · '+Math.round(b.r)+'</div><div style="height:6px;background:rgba(255,255,255,.14);border-radius:5px;overflow:hidden"><div style="width:'+Math.round(b.r)+'%;height:100%;background:#ff6fa8"></div></div>':'')+'</div>'}).join('')}
 (function(){const _jh=qmJournalHTML;qmJournalHTML=function(){let h=_jh();const b=bondHTML();return b?h.replace('<h4>SIDE QUESTS</h4>',b+'<h4>SIDE QUESTS</h4>'):h}})();
 
+/* ================= four save files, all visible on the start menu ================= */
+(function bootSlots(tries){try{const old=document.getElementById('mSlot');if(!old||!old.parentNode){if((tries||0)<40)setTimeout(()=>bootSlots((tries||0)+1),250);return}
+ const box=document.createElement('div');box.id='mSlots';box.style.cssText='display:flex;flex-direction:column;gap:6px;width:min(78vw,300px)';
+ const bt=[];for(let n=1;n<=4;n++){const b=document.createElement('button');b.className='alt';b.style.cssText='padding:8px;font-size:14px;text-align:left';b.onclick=()=>{if(started)return;slotSet(n);ref()};box.appendChild(b);bt.push(b)}
+ const ref=()=>{const cur=slotNow();bt.forEach((b,i)=>{b.textContent=(i+1===cur?'▶ ':'')+slotLabel(i+1);b.style.outline=i+1===cur?'2px solid #ffc21a':'none';b.style.background=i+1===cur?'rgba(255,194,26,.22)':''})};
+ old.parentNode.insertBefore(box,old);old.remove();ref();
+ setInterval(()=>{box.style.display=started?'none':'flex';if(!started)ref()},700)}catch(e){console.error('slots ui',e)}})(0);
+
+/* ================= portrait HUD layout (phone held upright) ================= */
+(function(){try{const st=document.createElement('style');st.textContent=`@media (orientation:portrait) and (max-width:700px){
+ #name small{display:none}
+ #mm{left:auto !important;right:10px !important;top:calc(env(safe-area-inset-top,0px) + 58px) !important;width:96px !important;height:96px !important}
+ #obj{left:14px !important;transform:none !important;top:calc(env(safe-area-inset-top,0px) + 108px) !important;max-width:calc(100vw - 132px) !important;font-size:13px !important;text-align:left !important;padding:5px 10px !important}
+ #toast{bottom:auto !important;top:calc(env(safe-area-inset-top,0px) + 262px) !important;max-width:88vw;text-align:center;z-index:20}
+ #hkbar{top:calc(env(safe-area-inset-top,0px) + 196px) !important;width:min(92vw,440px) !important}
+ #lkbar{top:calc(env(safe-area-inset-top,0px) + 236px) !important;left:50% !important;transform:translateX(-50%) !important;width:min(60vw,240px) !important}
+}`;document.head.appendChild(st)}catch(e){}})();
+
+/* ================= HUD de-overlap for landscape + minimap off the HP bars (all orientations) ================= */
+(function(){try{const st=document.createElement('style');st.textContent=`
+ #mm{left:auto !important;right:10px !important}
+ @media (orientation:landscape){
+  #obj{max-width:calc(100vw - 280px) !important}
+  #hkbar{left:196px !important;transform:none !important;width:max(150px,calc(100vw - 520px)) !important;max-width:440px}
+  #lkbar{left:14px !important;top:calc(env(safe-area-inset-top,0px) + 108px) !important}
+ }`;document.head.appendChild(st)}catch(e){}})();
+
 
 /*ZFIX*/function zFix(){try{return (()=>{
 const out=[];let fixed=0;const L=[];
@@ -3861,7 +3888,7 @@ function abandonMission(){CS.on=false;cine=false;try{P2cleanup()}catch(e){}try{s
  b.onclick=()=>{if(!armed){armed=1;b.textContent='TAP AGAIN TO ABANDON';clearTimeout(tmr);tmr=setTimeout(dis,3000);return}dis();abandonMission()};
  setInterval(()=>{const show=missionActive()&&paused;b.style.display=show?'':'none';if(!show&&armed)dis()},300)}catch(e){console.error('abandon ui',e)}})();
 /* ---- version label ---- */
-const GAME_VERSION='V 0.2.010';
+const GAME_VERSION='V 0.2.011';
 (function(){try{const m=document.getElementById('menu');if(!m)return;const v=document.createElement('div');v.id='mVer';v.textContent=GAME_VERSION;v.style.cssText='position:fixed;right:8px;bottom:4px;font:600 9px Barlow,system-ui,sans-serif;letter-spacing:.5px;color:#fff;opacity:.5;pointer-events:none;z-index:5';m.appendChild(v)}catch(e){console.error('ver',e)}})();
 /*SLOT_END*/
 
