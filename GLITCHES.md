@@ -54,3 +54,6 @@ Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29,
 - Slicing mechanics: claw hits sever parts (arm, leg, head) that visibly fall off; damaged limbs affect the robot (dropped arm = no attack with it, lost leg = limp/fall). Sparks, exposed wiring.
 - Severed parts stay on the ground until the next cutscene, then clear.
 - Hulk fight (Mission 7): Sentinels there should be smaller than the big early-game ones (those were already taken out) and easier to kill. Big ones keep the multi-hit toughness.
+
+## V 0.2.014
+- Hulk easier: player damage x1.9, Luke damage x6, Hulk targets Luke more (35%/45%). Total Hulk HP 395 across 3 stages (120/135/140).
