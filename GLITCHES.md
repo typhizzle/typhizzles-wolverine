@@ -91,3 +91,7 @@ Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29,
 
 ## V 0.2.024
 - Deadpool: reshaped head (taller oval, fuller crown, tapered jaw); katanas rebuilt (wrapped handle, round guard, scabbard with fittings); boots rebuilt (upper, toe cap, sole) with no coplanar faces.
+
+## V 0.2.025
+- Deadpool rework: new head built as one smooth shape (chin/jaw/brow profile, patches follow surface), katanas (wrapped handle, guard, scabbard), boots, thigh holsters with pistols, longer slimmer legs with joined hips, single over-shoulder strap, belt and armband z-fight fixes, one-piece arms, smoother even low-poly shading.
+- Not verified in-game: Deadpool close-ups during the ambush/reveal cutscenes (checked in model renders only).
