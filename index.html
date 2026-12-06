@@ -3333,7 +3333,8 @@ function hkMoveTick(dt){const m=HK.mv,s=HK.stage,R=HK.root,p=R.position,k=HK.k,t
     if((dbl||(s===2&&m.tg===LK))&&LK.visible&&LKS.hp>0&&!LKS.down&&!LKS.fly&&m7d(p,LK.position)<reachD+1)vs.push({v:LK,i:vs.length?0:1});
     if(vs.length){hkSeize(vs,dbl&&vs.length>1?'double':(s===0?'squeeze':s===1?'throw':'slam'));m.ph='hold';m.t=0;if(dbl)HK.dgCd=26}else{m.ph='miss';m.t=0}}}
   else if(m.ph==='miss'){HK.pose='idle';HK.vuln=1.6;if(m.t>.9)end(.9)}
-  else if(m.ph==='hold'){if(hkHoldTick(dt,m))return}}break}}
+  else if(m.ph==='hold'){if(hkHoldTick(dt,m))return}
+  else if(m.ph==='after'){HK.pose='throwP';HK.rate=14;if(m.t>.8)end(1.0)}}break}}
 /* ---- holding a victim in his hand ---- */
 function hkSeize(vs,mode){const R=HK.root;HK.hold={vs,t:0,mode,done:0};HK.pose='hold';
  vs.forEach(e=>{if(e.v===P){startGrab(R);setPrm('GRABBED! SPAM RUN TO BREAK FREE!')}else{LKS.held=1;LKS.gr=null}});toast(mode==='double'?'Hulk grabs you BOTH!':'Hulk grabs '+(vs[0].v===P?'Wolverine':'Luke')+'!')}
@@ -3786,7 +3787,7 @@ function abandonMission(){CS.on=false;cine=false;try{P2cleanup()}catch(e){}try{s
  b.onclick=()=>{if(!armed){armed=1;b.textContent='TAP AGAIN TO ABANDON';clearTimeout(tmr);tmr=setTimeout(dis,3000);return}dis();abandonMission()};
  setInterval(()=>{const show=missionActive()&&paused;b.style.display=show?'':'none';if(!show&&armed)dis()},300)}catch(e){console.error('abandon ui',e)}})();
 /* ---- version label ---- */
-const GAME_VERSION='V 0.2.006';
+const GAME_VERSION='V 0.2.007';
 (function(){try{const m=document.getElementById('menu');if(!m)return;const v=document.createElement('div');v.id='mVer';v.textContent=GAME_VERSION;v.style.cssText='position:fixed;right:8px;bottom:4px;font:600 9px Barlow,system-ui,sans-serif;letter-spacing:.5px;color:#fff;opacity:.5;pointer-events:none;z-index:5';m.appendChild(v)}catch(e){console.error('ver',e)}})();
 /*SLOT_END*/
 
