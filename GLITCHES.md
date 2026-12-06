@@ -88,3 +88,6 @@ Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29,
 
 ## V 0.2.023
 - Deadpool: removed collar; neck and head are now one continuous mask shape with a better head silhouette.
+
+## V 0.2.024
+- Deadpool: reshaped head (taller oval, fuller crown, tapered jaw); katanas rebuilt (wrapped handle, round guard, scabbard with fittings); boots rebuilt (upper, toe cap, sole) with no coplanar faces.
