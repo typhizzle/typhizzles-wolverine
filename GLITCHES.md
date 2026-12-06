@@ -25,3 +25,8 @@ Every update re-runs the regression tests below. "Test" = the automated check th
 Mission 7 scripts (not in the numbered suite): t7g (stage-ups/takedown/Spider-Man), t7h (Luke down/revive, grab damage, dodge), t7n (every Hulk move), t7o (grab escape), t7p (restoration), t7q (choices), t7r (pad Circle).
 
 Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29, 31, 33.
+
+## Open — fix in the next version
+- **Invisible barrier near some props:** the player is blocked by a collision area around a few items (rocks etc.) that is bigger than, or has no, visible object. A solid should only exist where a visible item is. Reported on the Mission 7 front path (iPhone). Needs a sweep of all collision boxes vs. visible meshes.
+- **DODGE button overlaps the bottom dialogue caption** on a phone in portrait (seen while riding the bike with Spider-Man).
+- **"Mission 7 · 29 m" distance label is clipped at the left edge** in portrait.
