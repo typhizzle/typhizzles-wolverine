@@ -2743,7 +2743,7 @@ function tmStrike(n,X,t){const q=n.g.position,tp=t.pos,k=n.tk,dx=tp.x-q.x,dz=tp.
  const beam=(hex)=>{try{QJ.beam.material.color.setHex(hex);TM.bc=1}catch(e){}qjBeamTo(from,to,.35)};
  n.h=Math.atan2(dx,dz);n.g.rotation.y=n.h;
  if(k==='jean'){beam(0xbfe6ff);hit(X.dmg);qSpark(tp.x,to.y,tp.z,8,['blue','white'],4,.4);n.pose='tk';setTimeout(()=>{if(n.pose==='tk')n.pose=null},800)}
- else if(k==='cyc'){beam(0xff3a2a);hit(X.dmg);qSpark(tp.x,to.y,tp.z,10,['red','orange','white'],5,.45)}
+ else if(k==='cyc'){beam(0xff3a2a);QJ.beam.scale.x=QJ.beam.scale.y=.24;hit(X.dmg);qSpark(tp.x,to.y,tp.z,10,['red','orange','white'],5,.45)}
  else if(k==='storm'){beam(0xfff3a0);hit(X.dmg);qSpark(tp.x,to.y,tp.z,12,['white','yellow','blue'],6,.5)}
  else if(k==='jub'){beam(0xff5fae);hit(X.dmg);qSpark(tp.x,to.y,tp.z,10,['pink','yellow','cyan'],4.5,.5)}
  else if(k==='spy'){beam(0xf4f4f8);hit(X.dmg);qSpark(tp.x,to.y,tp.z,8,['white','white'],4,.4)}
@@ -3740,6 +3740,48 @@ function m7Tick(dt){if(!M7.on||CS.on)return;m7LukeTick(dt);m7KnockTick(dt);dodge
  if(L.length)h+='<h4>COMPLETED MISSIONS</h4>'+L.map(m=>'<div class="qj main"><div class="qh"><span class="qcat main">MAIN QUEST</span><em>COMPLETED</em></div><b>'+m[0]+'</b><p>'+m[1]+'</p></div>').join('');return h}})();
 
 
+/*ZFIX*/function zFix(){try{return (()=>{
+const out=[];let fixed=0;const L=[];
+scene.updateMatrixWorld(true);
+scene.traverse(o=>{if(!o.isMesh||!o.geometry)return;let v=o;while(v){if(v.visible===false)return;v=v.parent}
+ if(o.isSkinnedMesh||o.isInstancedMesh)return;
+ const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();
+ const e=o.matrixWorld.elements;
+ // axis-aligned only: rotation matrix columns have one dominant axis each
+ const ax=[[e[0],e[1],e[2]],[e[4],e[5],e[6]],[e[8],e[9],e[10]]];
+ const sc=ax.map(a=>Math.hypot(...a));
+ const ok=ax.every((a,i)=>Math.max(Math.abs(a[0]),Math.abs(a[1]),Math.abs(a[2]))/sc[i]>0.9995);
+ if(!ok)return;
+ const b=g.boundingBox.clone().applyMatrix4(o.matrixWorld);
+ if(b.max.x-b.min.x>300||b.max.z-b.min.z>300)return;
+ L.push({o,b,mat:o.material&&!Array.isArray(o.material)?o.material.color&&o.material.color.getHex():0})});
+const T=0.004,A=0.02;
+const faces=(b)=>[['x',b.min.x],['x',b.max.x],['y',b.min.y],['y',b.max.y],['z',b.min.z],['z',b.max.z]];
+const ov=(a0,a1,b0,b1)=>Math.min(a1,b1)-Math.max(a0,b0);
+// bucket by cell for speed
+const cell=8,map=new Map();
+L.forEach((m,i)=>{const b=m.b;for(let x=Math.floor(b.min.x/cell);x<=Math.floor(b.max.x/cell);x++)for(let z=Math.floor(b.min.z/cell);z<=Math.floor(b.max.z/cell);z++){const k=x+','+z;(map.get(k)||map.set(k,[]).get(k)).push(i)}});
+const seen=new Set();
+for(const [k,ids] of map){for(let a=0;a<ids.length;a++)for(let c=a+1;c<ids.length;c++){const i=ids[a],j=ids[c];const key=i<j?i+'_'+j:j+'_'+i;if(seen.has(key))continue;seen.add(key);
+ const A_=L[i],B_=L[j];if(A_.mat===B_.mat)continue;
+ const ba=A_.b,bb=B_.b;
+ // same-plane faces
+ for(const ax of ['x','y','z']){const o1=ax==='x'?['y','z']:ax==='y'?['x','z']:['x','y'];
+  const fa=[ba.min[ax],ba.max[ax]],fb=[bb.min[ax],bb.max[ax]];
+  for(const u of fa)for(const w of fb){if(Math.abs(u-w)<T){
+    const ar=ov(ba.min[o1[0]],ba.max[o1[0]],bb.min[o1[0]],bb.max[o1[0]])*ov(ba.min[o1[1]],ba.max[o1[1]],bb.min[o1[1]],bb.max[o1[1]]);
+    const o0=ov(ba.min[o1[0]],ba.max[o1[0]],bb.min[o1[0]],bb.max[o1[0]]),o2=ov(ba.min[o1[1]],ba.max[o1[1]],bb.min[o1[1]],bb.max[o1[1]]);
+    if(o0>0.05&&o2>0.05&&ar>A){
+      // both must be flat on that axis or same-side faces of overlapping solids (same direction)
+      const sameSide=(u===ba.max[ax])===(w===bb.max[ax]);
+      const flatA=ba.max[ax]-ba.min[ax]<0.05,flatB=bb.max[ax]-bb.min[ax]<0.05;
+      if(sameSide||flatA||flatB){const mv=(flatA&&!flatB)?A_:(flatB&&!flatA)?B_:((ba.max.x-ba.min.x)*(ba.max.y-ba.min.y)*(ba.max.z-ba.min.z)<(bb.max.x-bb.min.x)*(bb.max.y-bb.min.y)*(bb.max.z-bb.min.z)?A_:B_);const fa_=mv===A_?ba:bb;const up=(mv===A_?u:w)===fa_.max[ax];if(!mv.o.userData.zf){mv.o.userData.zf=1;{const wp=new THREE.Vector3();mv.o.getWorldPosition(wp);wp[ax]+=(up?1:-1)*0.016;if(mv.o.parent){mv.o.parent.worldToLocal(wp)}mv.o.position.copy(wp);mv.o.updateMatrix()}fixed++}};out.push({ax,at:+u.toFixed(3),area:+ar.toFixed(2),a:A_.o.name||A_.o.geometry.type,b:B_.o.name||B_.o.geometry.type,pa:[+((ba.min.x+ba.max.x)/2).toFixed(1),+((ba.min.y+ba.max.y)/2).toFixed(1),+((ba.min.z+ba.max.z)/2).toFixed(1)],ca:A_.mat.toString(16),cb:B_.mat.toString(16)})}}}}}}
+return fixed})()}catch(e){return -1}}
+setTimeout(()=>{try{window.ZFIXN=zFix()}catch(e){}},2500);
+try{[['labMk'],['offMk']].forEach(([n])=>{const f=window[n]||eval(n);})}catch(e){}
+(function(){try{const _l=labMk;labMk=function(){const r=_l.apply(this,arguments);setTimeout(zFix,400);return r};const _o=offMk;offMk=function(){const r=_o.apply(this,arguments);setTimeout(zFix,400);return r}}catch(e){}})();
+/*ZFIX_END*/
+
 (function(){try{const b=document.createElement('button');b.className='btn';b.id='bD';b.textContent='DODGE';b.style.cssText='right:178px;bottom:calc(env(safe-area-inset-bottom,0px) + 34px);width:62px;height:62px;display:none';$('hud').appendChild(b);b.addEventListener('pointerdown',e=>{e.preventDefault();doDodge()});
  setInterval(()=>{b.style.display=(started&&!paused&&!CS.on&&!cine&&!uiOpen)?'block':'none'},300)}catch(e){console.error('dodge btn',e)}})();
 /*M7_END*/
@@ -3787,7 +3829,7 @@ function abandonMission(){CS.on=false;cine=false;try{P2cleanup()}catch(e){}try{s
  b.onclick=()=>{if(!armed){armed=1;b.textContent='TAP AGAIN TO ABANDON';clearTimeout(tmr);tmr=setTimeout(dis,3000);return}dis();abandonMission()};
  setInterval(()=>{const show=missionActive()&&paused;b.style.display=show?'':'none';if(!show&&armed)dis()},300)}catch(e){console.error('abandon ui',e)}})();
 /* ---- version label ---- */
-const GAME_VERSION='V 0.2.007';
+const GAME_VERSION='V 0.2.008';
 (function(){try{const m=document.getElementById('menu');if(!m)return;const v=document.createElement('div');v.id='mVer';v.textContent=GAME_VERSION;v.style.cssText='position:fixed;right:8px;bottom:4px;font:600 9px Barlow,system-ui,sans-serif;letter-spacing:.5px;color:#fff;opacity:.5;pointer-events:none;z-index:5';m.appendChild(v)}catch(e){console.error('ver',e)}})();
 /*SLOT_END*/
 

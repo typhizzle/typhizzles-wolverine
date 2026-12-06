@@ -19,6 +19,8 @@ Every update re-runs the regression tests below. "Test" = the automated check th
 | 14 | Mission 7: no damage while grabbed (squeeze/slam/throw did nothing) | removed the `grabbed` early-out in `m7HurtP` | t7h |
 | 15 | Mission 7: player HP bar hidden during the mission | HUD `play` check includes M7 waves/arrive/boss | screenshot |
 | 16 | Version label stayed old after rebuild (splice regenerated file) | version bump lives in `splice7.py` | grep in build |
+| 17 | Coplanar surfaces flickering (Asgard pillars/wall tops, door panels, small interior items) | one-time `zFix()` pass nudges the smaller surface 1.6 cm; also runs after the lab/office build | t7z2 detector (0 left) |
+| 18 | Cyclops team beam too thin to read | beam width .07 -> .24 for Cyclops only | screenshot |
 
 Mission 7 scripts (not in the numbered suite): t7g (stage-ups/takedown/Spider-Man), t7h (Luke down/revive, grab damage, dodge), t7n (every Hulk move), t7o (grab escape), t7p (restoration), t7q (choices), t7r (pad Circle).
 
