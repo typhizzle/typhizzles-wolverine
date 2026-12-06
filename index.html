@@ -1579,7 +1579,7 @@ for(let i=0;i<26;i++){const m=new THREE.Mesh(new THREE.OctahedronGeometry(.35),n
 function sensePress(){if(SEN.cd>0||SEN.on>0){return}SEN.on=8;SEN.cd=14;prints.visible=true;document.body.classList.add('sense');toast('Enhanced senses')}
 function senseTick(dt){if(SEN.cd>0)SEN.cd-=dt;if(SEN.on>0){SEN.on-=dt;let k=0;const p=P.position;WL.list.forEach(a=>{if(k>=SEN.ms.length)return;const d=Math.hypot(a.g.position.x-p.x,a.g.position.z-p.z);if(d>70)return;const m=SEN.ms[k++];m.visible=true;m.position.set(a.g.position.x,a.g.position.y+3+Math.sin(clock.elapsedTime*4)*.2,a.g.position.z);m.material.color.set(a.dead?0x888888:a.sp.prot?0x58a6ff:(a.sp.beh==='aggr'||a.sp.beh==='ambush')?0xff5a3a:0xffb84a)});for(;k<SEN.ms.length;k++)SEN.ms[k].visible=false;if(SEN.on<=0){prints.visible=false;SEN.ms.forEach(m=>m.visible=false);document.body.classList.remove('sense')}}}
 /* ---- vitals: healing factor + stamina ---- */
-function vitalsTick(dt){PV.hit+=dt;const delay=3-2.2*BON.combat;if(PV.hp>0&&PV.hp<PV.max&&PV.hit>delay)PV.hp=Math.min(PV.max,PV.hp+(1.6+BON.regen)*dt);else if(BON.combat>0&&PV.hp<PV.max)PV.hp=Math.min(PV.max,PV.hp+.8*BON.combat*dt);
+function vitalsTick(dt){PV.hit+=dt;const delay=3-2.2*BON.combat;if(PV.hp>0&&PV.hp<PV.max&&PV.hit>delay)PV.hp=Math.min(PV.max,PV.hp+(2+BON.regen)*dt);else if(BON.combat>0&&PV.hp<PV.max)PV.hp=Math.min(PV.max,PV.hp+.8*BON.combat*dt);
  const want=(run||padRun||keys.ShiftLeft||keys.ShiftRight)&&Math.hypot(vel.x,vel.z)>2;if(want&&!PV.exh){PV.st=Math.max(0,PV.st-4.5*dt);if(PV.st<=0)PV.exh=true}else{PV.st=Math.min(100,PV.st+(32*(1+BON.stam+BON.stamfast))*dt);if(PV.exh&&PV.st>12)PV.exh=false}
  for(let i=FB.length-1;i>=0;i--){FB[i].left-=dt;if(FB[i].left<=0){toast(FD[FB[i].id].n+' bonus faded');FB.splice(i,1);calcBon()}}
  senseTick(dt);uiT-=dt;if(uiT<=0){uiT=.15;uiRefresh(true)}}
@@ -1639,9 +1639,9 @@ function startCook(id){const s=cookS,k=ik(id,false);if(!s||s.jobs.length>=s.cap|
 function closeCook(){cookP.style.display='none';cookS=null;uiOpen=0}
 function openRepl(p){pend=p;uiOpen=1;replP.innerHTML=`<h3>FIVE BONUSES ACTIVE</h3><p>Choose one to replace so you can eat ${FD[p.id].n}${p.cooked?'':' (raw)'}:</p>`+FB.map((f,i)=>`<div class="row"><b>${FD[f.id].n}</b><em>${f.cooked?'Cooked':'Raw'}</em><small>${FD[f.id].txt} · ${fmt(f.left)} left</small><button onclick="replaceBonus(${i},pend)">REPLACE</button></div>`).join('')+'<button class="x" onclick="closeRepl()">CANCEL</button>';replP.style.display='block'}
 function closeRepl(){replP.style.display='none';pend=null;if(invP.style.display==='block')renderInv();else uiOpen=0}
-function uiRefresh(fast){const play=(ST.n===-1||ST.n===8||ST.n===6||(ST.n===9&&typeof M7!=='undefined'&&M7.on&&(M7.ph==='waves'||M7.ph==='arrive'||M7.ph==='boss')))&&!CS.on,free=(ST.n===-1||ST.n===8)&&!CS.on;vitE.style.display=play?'block':'none';bF.style.display=free?'block':'none';bN.style.display=(free||(ST.n===9&&P2.leg===3&&!CS.on))?'block':'none';bP.style.display=(started&&!paused&&!CS.on&&!cine)?'block':'none';
+function uiRefresh(fast){const play=(ST.n===-1||ST.n===8||ST.n===6||(ST.n===9&&typeof M7!=='undefined'&&M7.on&&(M7.ph==='waves'||M7.ph==='arrive'||M7.ph==='boss')))&&!CS.on,free=(ST.n===-1||ST.n===8)&&!CS.on;vitE.style.display=play?'block':'none';bF.style.display=(free||(play&&ST.n===9))?'block':'none';bN.style.display=(free||(ST.n===9&&P2.leg===3&&!CS.on))?'block':'none';bP.style.display=(started&&!paused&&!CS.on&&!cine)?'block':'none';
  $('hpf').style.width=Math.max(0,PV.hp/PV.max*100)+'%';$('hpt').textContent=Math.round(PV.hp);$('stf').style.width=PV.st+'%';$('hpb').className='bar hp'+(PV.hp<PV.max&&PV.hit>2?' regen':'');
- fbE.innerHTML=free?FB.map(f=>`<span>${FD[f.id].n.split(' ')[0].toUpperCase()}${f.cooked?'':'*'} · ${fmt(f.left)}</span>`).join(''):'';
+ fbE.innerHTML=(free||play)?FB.map(f=>`<span>${FD[f.id].n.split(' ')[0].toUpperCase()}${f.cooked?'':'*'} · ${fmt(f.left)}</span>`).join(''):'';
  if((free||ST.n===9)&&!uiOpen&&!CS.on&&!cine){const mn=free?mansionNear():null,sg=free&&typeof spyNearGate==='function'&&spyNearGate(),m7b=typeof m7Btn==='function'?m7Btn():'',c=free?nearCarcass():null,s=free?nearStation():null,bk=BK.on||(BK.g.visible&&Math.hypot(P.position.x-BK.g.position.x,P.position.z-BK.g.position.z)<4.2&&bikeAllowed());bU.style.display=(c||s||harv||bk||mn||sg||m7b)?'block':'none';bU.textContent=m7b?m7b:sg?'START MISSION':harv?'HARVESTING…':bk?(BK.on?'GET OFF':'RIDE BIKE'):mn?mansionLabel(mn):c?'HARVEST':s?'COOK':''}else bU.style.display='none';
  if(cookS){collect();const sig=cookS.jobs.length+'/'+Object.keys(INV).filter(k=>INV[k]>0).join();if(sig!==cookSig)renderCook();else document.querySelectorAll('.job i').forEach((e,i)=>{const j=cookS.jobs[i];if(j)e.style.width=Math.min(100,j.t/cookS.dur*100)+'%'})}}
 function packSave(){const now=clock.elapsedTime,c={};Object.keys(WL.cool).forEach(k=>{const r=WL.cool[k]-now;if(r>0)c[k]=Math.round(r)});S.inv={};Object.keys(INV).forEach(k=>{if(INV[k]>0)S.inv[k]=INV[k]});S.fb=FB.map(f=>({id:f.id,cooked:!!f.cooked,left:Math.round(f.left)}));S.hp=Math.round(PV.hp);S.wlc=c}
@@ -3263,7 +3263,7 @@ function hkClamp(){const p=HK.root.position;p.x=clamp(p.x,-19,19);p.z=clamp(p.z,
 function hkFlinch(){if(HK.fl<=-.9)HK.fl=.22}
 function hkSay(t,emo){}
 /* ---- damage the Hulk takes ---- */
-function hkHurt(u,src){if(!HK.on||HK.lock||!HK.root.visible)return;let m=(HK.dis?HKWMUL[HK.stage]:HK.vuln)*(src==='l'?6:1.9);
+function hkHurt(u,src){if(!HK.on||HK.lock||!HK.root.visible)return;let m=(HK.dis?HKWMUL[HK.stage]:HK.vuln)*(src==='l'?6:1.9)*(HK.stage===0?.92:1);
  if(src==='w'){const now=clock.elapsedTime;HK.chain=now-HK.lastHit<1.2?HK.chain+1:1;HK.lastHit=now;if(HK.chain>=3)m*=1.25}
  HK.hp=Math.max(HK.thr[HK.stage],HK.hp-u*m);if(HK.hp<=HK.thr[HK.stage])HK.lock=1}
 function hkHit(fx,fz,reach,cone,lethal,dm,o){if(!HK.on||!HK.root.visible||HK.lock)return false;const p=HK.root.position,dx=p.x-P.position.x,dz=p.z-P.position.z,L=Math.hypot(dx,dz);
@@ -3891,7 +3891,7 @@ function abandonMission(){CS.on=false;cine=false;try{P2cleanup()}catch(e){}try{s
  b.onclick=()=>{if(!armed){armed=1;b.textContent='TAP AGAIN TO ABANDON';clearTimeout(tmr);tmr=setTimeout(dis,3000);return}dis();abandonMission()};
  setInterval(()=>{const show=missionActive()&&paused;b.style.display=show?'':'none';if(!show&&armed)dis()},300)}catch(e){console.error('abandon ui',e)}})();
 /* ---- version label ---- */
-const GAME_VERSION='V 0.2.014';
+const GAME_VERSION='V 0.2.016';
 (function(){try{const m=document.getElementById('menu');if(!m)return;const v=document.createElement('div');v.id='mVer';v.textContent=GAME_VERSION;v.style.cssText='position:fixed;right:8px;bottom:4px;font:600 9px Barlow,system-ui,sans-serif;letter-spacing:.5px;color:#fff;opacity:.5;pointer-events:none;z-index:5';m.appendChild(v)}catch(e){console.error('ver',e)}})();
 /*SLOT_END*/
 

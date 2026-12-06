@@ -57,3 +57,6 @@ Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29,
 
 ## V 0.2.014
 - Hulk easier: player damage x1.9, Luke damage x6, Hulk targets Luke more (35%/45%). Total Hulk HP 395 across 3 stages (120/135/140).
+
+## V 0.2.016
+- Regen 1.6 -> 2 HP/s (after 3s without damage). Hulk stage 1 ~8% harder. FOOD button + active food bonuses now visible in the Hulk fight (I key / pad food button already worked).
