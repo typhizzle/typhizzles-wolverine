@@ -52,3 +52,5 @@ Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29,
 ## Next update (planned)
 - Big Sentinels: take several hits instead of dying fast (tune HP/hit reaction).
 - Slicing mechanics: claw hits sever parts (arm, leg, head) that visibly fall off; damaged limbs affect the robot (dropped arm = no attack with it, lost leg = limp/fall). Sparks, exposed wiring.
+- Severed parts stay on the ground until the next cutscene, then clear.
+- Hulk fight (Mission 7): Sentinels there should be smaller than the big early-game ones (those were already taken out) and easier to kill. Big ones keep the multi-hit toughness.
