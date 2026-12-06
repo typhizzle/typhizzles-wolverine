@@ -82,3 +82,6 @@ Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29,
 
 ## V 0.2.021
 - Deadpool: fixed shoulder/strap z-fighting (strap offset, buckle plates, shoulder pads), mirror-symmetric chest/abs facets, head ring count 10→16 so the face is symmetric and mask patches no longer sink into facets.
+
+## V 0.2.022
+- Deadpool: thicker neck + black collar ring, single diagonal chest strap (back straps removed so swords read clearly), black side panels run shoulders to belt and upper thighs, black shoulder caps.
