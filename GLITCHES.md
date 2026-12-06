@@ -35,3 +35,4 @@ Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29,
   2. Spider-Man can't be seen at the start of the scene; frame or place him so he's visible from the first shot.
   3. Luke Cage walks in place (legs animate, no movement) when the group walks out; he should actually move with the others.
 - **Luke Cage model:** nose looks odd; give him a normal nose.
+- **Mission numbering mismatch:** start menu says "Act II — Mission 2" while the quest banner says "Mission 7" for The Green Giant. Pick one scheme and use it everywhere (menu, banner, journal, mission list).
