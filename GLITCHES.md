@@ -69,3 +69,6 @@ Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29,
 - Hulk phase Sentinels: scale x0.7, half HP.
 - Save slot label for early missions reads Act I - Mission 1.
 - Untested: feel/balance of tougher Sentinels; slicing visuals only checked in one screenshot.
+
+## V 0.2.019
+- Xavier's office (Mission 7) now has a ceiling and a front wall (was open to the sky).
