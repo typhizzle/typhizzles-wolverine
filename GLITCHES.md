@@ -37,3 +37,8 @@ Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29,
 - **Luke Cage model:** nose looks odd; give him a normal nose.
 - **Mission numbering mismatch:** start menu says "Act II — Mission 2" while the quest banner says "Mission 7" for The Green Giant. DECIDED: use "Act II · Mission 2" style everywhere (menu, banner, journal, mission list); Act I missions become "Act I · Mission 1/2", Friendly Neighborhood "Act II · Mission 1".
 - V 0.2.011: four visible save files; portrait cutscene framing (wider + pulled back); HUD de-overlap in portrait and landscape (minimap moved right, location text hidden in portrait, quest banner, boss + Luke bars repositioned).
+
+## V 0.2.012
+- Front-flip dodge now works everywhere (was Mission 7 only).
+- Hulk punches now visibly play in the rampage cutscene (pose was overwritten each frame); cars/drones fly, debris added. Boss punch hold lengthened + debris/ring.
+- Still open: narrator caption beats, Luke walk-in-place, invisible barrier sweep, Act numbering, label clamp/nose visual check.
