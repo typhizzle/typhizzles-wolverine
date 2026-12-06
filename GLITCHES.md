@@ -13,5 +13,13 @@ Every update re-runs the regression tests below. "Test" = the automated check th
 | 8 | Spider-Man/Luke checkers available without being a companion | only listed when in your team | code |
 | 9 | Checkers list couldn't scroll to Spider-Man | scroll fix | dbgk.py |
 | 10 | Start-screen tap clicked through to the menu | splash swallows first tap | visual |
+| 11 | Mission 7: Hulk froze forever after any grab/throw/slam (move phase `after` never ended) | `grab`/`doubleGrab` now end the `after` phase | t7n scripted move test |
+| 12 | Mission 7: Stage 2 crash (assignment to constant in Sentinel-throw) | removed stray `tg=` assignment | t7g stage run |
+| 13 | Mission 7: boss bar read "undefined" | `HK.name` set | screenshot |
+| 14 | Mission 7: no damage while grabbed (squeeze/slam/throw did nothing) | removed the `grabbed` early-out in `m7HurtP` | t7h |
+| 15 | Mission 7: player HP bar hidden during the mission | HUD `play` check includes M7 waves/arrive/boss | screenshot |
+| 16 | Version label stayed old after rebuild (splice regenerated file) | version bump lives in `splice7.py` | grep in build |
+
+Mission 7 scripts (not in the numbered suite): t7g (stage-ups/takedown/Spider-Man), t7h (Luke down/revive, grab damage, dodge), t7n (every Hulk move), t7o (grab escape), t7p (restoration), t7q (choices), t7r (pad Circle).
 
 Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29, 31, 33.
