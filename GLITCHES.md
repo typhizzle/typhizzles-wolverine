@@ -95,3 +95,9 @@ Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29,
 ## V 0.2.025
 - Deadpool rework: new head built as one smooth shape (chin/jaw/brow profile, patches follow surface), katanas (wrapped handle, guard, scabbard), boots, thigh holsters with pistols, longer slimmer legs with joined hips, single over-shoulder strap, belt and armband z-fight fixes, one-piece arms, smoother even low-poly shading.
 - Not verified in-game: Deadpool close-ups during the ambush/reveal cutscenes (checked in model renders only).
+
+## V 0.2.026
+- Deadpool model: removed random vertex jitter and per-face tint so the body is smooth; mirrored shoulder caps and hands; thigh+shin are one shape (no seam line).
+- Fixed floating gray strap buckle (now seated on the strap), red shoulder wedges, and the strap now runs down to the belt (front and back).
+- Removed pecs and abs (chest is smooth).
+- Not verified: Deadpool close-ups in the live ambush/reveal scenes.
