@@ -149,7 +149,7 @@ const claws=[],arms=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(s*.6
  const cg=new THREE.Group();cg.position.set(0,-.95,-.16);cg.rotation.x=-.22;p.add(cg);cg.add(mkMesh(MD.claw));cg.scale.y=.001;claws.push(cg);return p});
 P.position.set(0,H(0,8),8);
 /* ---------- state, input, save ---------- */
-let SUF='';try{if(localStorage.getItem('wfg_slot')==='2')SUF='_s2'}catch(e){}
+let SUF='';try{{const q=+localStorage.getItem('wfg_slot');if(q>=2&&q<=4)SUF='_s'+q}}catch(e){}
 let KEY='wfg_save_v1'+SUF;
 const S={v:1,pos:[0,0,8],yaw:0,claws:false,time:0,mission:0,unlocked:[],st:8};
 let atkT=0,atkArm=0,tap=null,hitQ=0,cl=null;function attack(){atkInput('tap')}
@@ -3824,10 +3824,10 @@ try{[['labMk'],['offMk']].forEach(([n])=>{const f=window[n]||eval(n);})}catch(e)
 
 /*SLOT_BEGIN*/
 /* ================= two save files + the missions list grouped by Act ================= */
-function slotNow(){return SUF==='_s2'?2:1}
-function slotInfo(n){const k=n===2?'wfg_save_v1_s2':'wfg_save_v1',b=k.replace('wfg_save_v1','wfg_save_v1_bak');for(const q of[k,b]){try{const d=JSON.parse(localStorage.getItem(q));if(okSave(d))return d}catch(e){}}return null}
+function slotNow(){const m=/^_s(\d)$/.exec(SUF);return m?+m[1]:1}
+function slotInfo(n){const k=n===1?'wfg_save_v1':'wfg_save_v1_s'+n,b=k.replace('wfg_save_v1','wfg_save_v1_bak');for(const q of[k,b]){try{const d=JSON.parse(localStorage.getItem(q));if(okSave(d))return d}catch(e){}}return null}
 function slotLabel(n){const d=slotInfo(n);let t='EMPTY';if(d){const st=d.st;t=st<=0?'Prologue':st<9?'Mission 1':st===13&&d.m6>=1?(d.m7>=2?'Act II — free roam':d.m7===1?'Act II — Mission 2':d.m6===2?'Act II — free roam':'Act II — Mission 1'):st>=13?'Act I done — free roam':st>=11?'Act I — Mission 2':'Act I — Mission 1';if(d.at)t+=' · '+new Date(d.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}return 'FILE '+n+': '+t}
-function slotSet(n){if(started)return;SUF=n===2?'_s2':'';KEY='wfg_save_v1'+SUF;KEYB='wfg_save_v1_bak'+SUF;try{localStorage.setItem('wfg_slot',String(n))}catch(e){}
+function slotSet(n){if(started)return;SUF=n===1?'':'_s'+n;KEY='wfg_save_v1'+SUF;KEYB='wfg_save_v1_bak'+SUF;try{localStorage.setItem('wfg_slot',String(n))}catch(e){}
  const d=load();$('mCont').disabled=!d;$('mCont').textContent='CONTINUE';stamp(d?d.at:0);try{if(window.slotRestore)slotRestore()}catch(e){}}
 /* what the player has reached, kept inside the save itself so each file has its own list */
 function mUnlockMark(){if(!S.mu)S.mu={};for(let k=2;k<=5;k++)if(S.st>=k+7)S.mu['m'+k]=1;if(S.m6>=1)S.mu.m6=1;if(S.m7>=1)S.mu.m7=1}
@@ -3838,7 +3838,7 @@ const ACTS=[
 (function(){try{
  const c=document.getElementById('mCont');if(!c||!c.parentNode)return;
  const sl=document.createElement('button');sl.id='mSlot';sl.className='alt';sl.style.cssText='padding:8px;font-size:15px';c.parentNode.insertBefore(sl,c);
- sl.onclick=()=>{if(started)return;slotSet(slotNow()===1?2:1);sl.textContent=slotLabel(slotNow())+'  (tap to switch file)'};
+ sl.onclick=()=>{if(started)return;slotSet(slotNow()%4+1);sl.textContent=slotLabel(slotNow())+'  (tap to switch file)'};
  const old=document.getElementById('mSel'),mb=document.createElement('button');mb.id='mMis';mb.className='alt';mb.textContent='MISSIONS';
  const box=document.createElement('div');box.id='mActs';box.style.cssText='display:none;flex-direction:column;gap:6px;width:min(78vw,300px)';
  if(old&&old.parentNode){old.parentNode.insertBefore(mb,old);old.parentNode.insertBefore(box,old);old.style.display='none'}
@@ -3861,7 +3861,7 @@ function abandonMission(){CS.on=false;cine=false;try{P2cleanup()}catch(e){}try{s
  b.onclick=()=>{if(!armed){armed=1;b.textContent='TAP AGAIN TO ABANDON';clearTimeout(tmr);tmr=setTimeout(dis,3000);return}dis();abandonMission()};
  setInterval(()=>{const show=missionActive()&&paused;b.style.display=show?'':'none';if(!show&&armed)dis()},300)}catch(e){console.error('abandon ui',e)}})();
 /* ---- version label ---- */
-const GAME_VERSION='V 0.2.009';
+const GAME_VERSION='V 0.2.010';
 (function(){try{const m=document.getElementById('menu');if(!m)return;const v=document.createElement('div');v.id='mVer';v.textContent=GAME_VERSION;v.style.cssText='position:fixed;right:8px;bottom:4px;font:600 9px Barlow,system-ui,sans-serif;letter-spacing:.5px;color:#fff;opacity:.5;pointer-events:none;z-index:5';m.appendChild(v)}catch(e){console.error('ver',e)}})();
 /*SLOT_END*/
 
