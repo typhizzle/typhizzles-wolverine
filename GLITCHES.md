@@ -48,3 +48,7 @@ Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29,
 - Lab/rampage/office/intruder narrator captions removed; Luke now keeps walking out of the lab (legs froze at the stop point before).
 - Barrier sweep: 443 open-world solids, 0 without a visible mesh (also after smashing props in M7). Could not reproduce the item barrier; need a screenshot/location if it recurs.
 - Waypoint label clamped on-screen (portrait tested). Luke nose reduced. Spider-Man visible from first lab shot (landscape + portrait).
+
+## Next update (planned)
+- Big Sentinels: take several hits instead of dying fast (tune HP/hit reaction).
+- Slicing mechanics: claw hits sever parts (arm, leg, head) that visibly fall off; damaged limbs affect the robot (dropped arm = no attack with it, lost leg = limp/fall). Sparks, exposed wiring.
