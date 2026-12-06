@@ -155,7 +155,7 @@ const S={v:1,pos:[0,0,8],yaw:0,claws:false,time:0,mission:0,unlocked:[],st:8};
 let atkT=0,atkArm=0,tap=null,hitQ=0,cl=null;function attack(){atkInput('tap')}
 let yaw=0,pitch=.38,dist=7.5,vel=new THREE.Vector3(),ground=true,faceA=0,clawsT=0,walkT=0,paused=true,saveT=0;
 function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.opacity=0,1600)}
-let KEYB='wfg_save_v1_bak'+SUF;const SKEYS=['mu','team','v','pos','yaw','claws','time','mission','unlocked','st','inv','fb','hp','wlc','luke','at','q','m6','spy','spyMsg','m7','m7ck','brMsg','brCh','m7sp'];
+let KEYB='wfg_save_v1_bak'+SUF;const SKEYS=['mu','team','v','pos','yaw','claws','time','mission','unlocked','st','inv','fb','hp','wlc','luke','at','q','m6','spy','spyMsg','m7','m7ck','brMsg','brCh','m7sp','bond'];
 function okSave(d){return !!d&&typeof d==='object'&&d.v===1&&Number.isFinite(d.st)&&d.st>=0&&d.st<=13&&Array.isArray(d.pos)&&d.pos.length===3&&d.pos.every(Number.isFinite)&&Number.isFinite(d.yaw===undefined?0:d.yaw)}
 function stamp(t){const e=$('mSaved');if(e)e.textContent=t?'Autosaved '+new Date(t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · this browser':''}
 function save(quiet){if(quiet&&!started)return;try{if(typeof unlProg==='function')unlProg()}catch(e){}try{packSave()}catch(e){console.error('packSave',e)}try{S.pos=[P.position.x,P.position.y,P.position.z];S.yaw=yaw;S.at=Date.now();let j;try{j=JSON.stringify(S)}catch(e){const q0=S.q;S.q=null;j=JSON.stringify(S);S.q=q0}let old=null;try{old=localStorage.getItem(KEY)}catch(e){}
@@ -2306,7 +2306,7 @@ function qjShot(k){const L=P.position,J=QJ.sj&&QJ.sj.g.position,U=QJ.su&&QJ.su.g
  if(!from)from=L;if(!to)to=L;const dx=to.x-from.x,dz=to.z-from.z,d=Math.hypot(dx,dz)||1,ux=dx/d,uz=dz/d;
  CS.cp.set(from.x-ux*back-uz*off,from.y+hh,from.z-uz*back+ux*off);CS.cl.set(to.x,to.y+th,to.z);CS.dp.set(ux*.09,0,uz*.09);CS.dl.set(0,0,0)}
 /* a choice moment: the cutscene holds, the player picks Wolverine's line, the response is spliced in */
-function qjChoice(id,who,line,opts){return{dur:1e9,do(){const rel=qjRel();const run=i=>{const o=opts[i];rel.ch[id]=o.k;qjSyncRel();
+function qjChoice(id,who,line,opts){return{dur:1e9,do(){const rel=qjRel();const run=i=>{const o=opts[i];const first=!rel.ch[id];rel.ch[id]=o.k;qjSyncRel();if(first)bondTone('jub',o.k,QJ.cu,rel.trust);
   const seq=[qL(o.t,{cam:'L'})].concat(o.r(rel.trust,rel.tier));CS.beats.splice(CS.i+1,0,...seq);csNext()};
  const pre=rel.ch[id];if(pre){const i=Math.max(0,opts.findIndex(o=>o.k===pre));QM.pend=()=>run(i);return}
  qdAsk(who,line,opts,run)}}}
@@ -3680,7 +3680,7 @@ function m7Spider(){M7.ph='cut';const R=HK.root.position,bb=BRU;spyMk();M7F.mast
  const sTalk=(t)=>({cam:[1.6,2.0,28.6,2.4,1.5,24.4],say:['SPIDER-MAN',t]});
  const lgT=(t)=>({cam:[-5.4,2.4,24.2,1.2,1.6,24.8],say:['LOGAN',t]});
  const SPC=[{k:'reassure',t:'“He’s a good man. It wasn’t him.”',r:[sTalk('“Yeah. He is. Thanks for not saying otherwise.”')]},{k:'honest',t:'“Just get him out of here, bub.”',r:[sTalk('“Right. Getting. Very much getting.”')]},{k:'rude',t:'“Your little green friend just wrecked my school. Take him and get lost.”',r:[sTalk('“Whoa. Okay. Heavy. Noted.”'),sTalk('“Remind me never to ask you to a barbecue.”')]}];
- const spChoice={dur:1e9,do(){qdAsk('SPIDER-MAN','“…So. Are we good?”',SPC,i=>{const o=SPC[i];S.m7sp=o.k;CS.beats.splice(CS.i+1,0,lgT(o.t),...o.r.map(b=>Object.assign(b,{u:(dt)=>spyAnim(dt)})));csNext()})}};
+ const spChoice={dur:1e9,do(){qdAsk('SPIDER-MAN','“…So. Are we good?”',SPC,i=>{const o=SPC[i];if(!S.m7sp)bondReact('spy',o.k==='rude'?'disliked':o.k==='honest'?'disliked':'liked',sg);S.m7sp=o.k;CS.beats.splice(CS.i+1,0,lgT(o.t),...o.r.map(b=>Object.assign(b,{u:(dt)=>spyAnim(dt)})));csNext()})}};
  cs([{cam:[-2,3.2,19,8,16,55],dur:2.4,do:()=>{sg.position.set(S1.x,S1.y,S1.z);sp.pose='air';HK.root.visible=false;P.position.set(-2.0,H(-2,23),23);P.rotation.y=0;stand()},u:swing(S1,E1,mastA,2.4,6)},
   {cam:[-6,3.0,21,4,6,44],dur:1.8,u:swing(S2,E2,mastB,1.8,9)},
   Object.assign(sTalk('“Sorry about my little green friend here.”'),{do:()=>{sg.position.set(E2.x,0,E2.z);SPM.h=Math.atan2(R.x-E2.x,R.z-E2.z);sp.pose='guard';web(sg.position,sg.position,false);M7F.mast.forEach(m=>m.g.visible=false)},u:(dt)=>{spyAnim(dt)}}),
@@ -3713,7 +3713,7 @@ const BR_CH=[
  {k:'rude',t:'“Apology’s nice. You wrecked my school, bub. Who’s paying for the lawn?”',r:[['BRUCE','“...That’s fair. I’ll cover the damage. Send me the bill.”'],['BRUCE','“And Logan? I really am sorry.”']]}];
 function brMsgDeliver(){S.brMsg=1;toast('New message — Bruce Banner (open your PHONE)');try{save(true)}catch(e){}}
 let brP=null;
-function brMsgPick(i){S.brCh=BR_CH[i].k;try{save(true)}catch(e){}brMsgOpen()}
+function brMsgPick(i){if(!S.brCh)bondReact('bruce',['admired','liked','disliked'][i],null);S.brCh=BR_CH[i].k;try{save(true)}catch(e){}brMsgOpen()}
 function brMsgOpen(){closePhone();if(!brP){brP=mkEl('div','brm','panel');XPANELS.push(brP)}
  const bub=t=>'<p style="background:'+(t[0]==='BRUCE'?'rgba(255,255,255,.1)':'rgba(255,194,26,.22)')+';padding:8px 10px;border-radius:10px;margin:6px 0;'+(t[0]==='BRUCE'?'':'margin-left:22%')+'">'+t[1]+'</p>';
  const ci=BR_CH.findIndex(o=>o.k===S.brCh);let th=[BR_OPEN];if(ci>=0)th=th.concat([['LOGAN',BR_CH[ci].t]],BR_CH[ci].r);
@@ -3738,6 +3738,38 @@ function m7Tick(dt){if(!M7.on||CS.on)return;m7LukeTick(dt);m7KnockTick(dt);dodge
 /* ---- journal: completed missions ---- */
 (function(){const _jh=qmJournalHTML;qmJournalHTML=function(){let h=_jh();const L=[];if(S.m6===2)L.push(['FRIENDLY NEIGHBORHOOD','Completed. Spider-Man and the Avengers know what you saw.']);if(S.m7===2)L.push(['THE GREEN GIANT','Completed. The Hulk is down and Bruce Banner is alive. Luke Cage is a permanent ally.']);
  if(L.length)h+='<h4>COMPLETED MISSIONS</h4>'+L.map(m=>'<div class="qj main"><div class="qh"><span class="qcat main">MAIN QUEST</span><em>COMPLETED</em></div><b>'+m[0]+'</b><p>'+m[1]+'</p></div>').join('');return h}})();
+
+
+/* ================= BOND METERS + reaction captions ================= */
+const BOND_CH=[
+ {k:'jub',n:'Jubilee',met:()=>{try{const s=qmState('jubilee');return s==='active'||s==='completed'||s==='suspended'}catch(e){return false}}},
+ {k:'jean',n:'Jean Grey',met:()=>mansionOpen()},
+ {k:'scott',n:'Cyclops',met:()=>mansionOpen()},
+ {k:'beast',n:'Beast',met:()=>mansionOpen()},
+ {k:'storm',n:'Storm',met:()=>mansionOpen()},
+ {k:'xavier',n:'Professor X',met:()=>mansionOpen()},
+ {k:'luke',n:'Luke Cage',met:()=>!!S.luke},
+ {k:'spy',n:'Spider-Man',met:()=>!!S.spy||S.m6===2},
+ {k:'bruce',n:'Bruce Banner',met:()=>S.m7===2}];
+/* S.bond[k]={b:0..100, r:null}  — r is the Romance meter slot (null = not unlocked yet) */
+function bondGet(k){if(!S.bond)S.bond={};if(!S.bond[k])S.bond[k]={b:50,r:null};return S.bond[k]}
+const BOND_R={admired:{d:8,t:'Admired that',c:'#ffd23d',i:'★'},liked:{d:5,t:'Liked that',c:'#6fe08a',i:'♥'},disliked:{d:-5,t:'Didn’t like that',c:'#ff9a3a',i:'✖'},hated:{d:-10,t:'Hated that',c:'#ff4a4a',i:'✖✖'}};
+function bondLabel(v){return v<20?'Hostile':v<40?'Cold':v<60?'Neutral':v<80?'Friendly':'Close'}
+let bondCapEl=null,bondCapRaf=0;
+function bondCaption(obj,r,name){if(!bondCapEl){bondCapEl=document.createElement('div');bondCapEl.style.cssText='position:fixed;z-index:14;pointer-events:none;padding:5px 11px;border-radius:14px;font:700 14px system-ui,sans-serif;color:#111;white-space:nowrap;transform:translate(-50%,-100%);box-shadow:0 2px 8px rgba(0,0,0,.5);display:none';document.body.appendChild(bondCapEl)}
+ const el=bondCapEl;el.style.background=r.c;el.textContent=r.i+' '+name+': '+r.t+'  '+(r.d>0?'+':'')+r.d;el.style.display='block';
+ const o3=obj&&(obj.g||obj),h=(obj&&obj.height)||2.0,t0=performance.now(),v=new THREE.Vector3();cancelAnimationFrame(bondCapRaf);
+ const step=()=>{const t=(performance.now()-t0)/1000;if(t>2.8){el.style.display='none';return}
+  let x=innerWidth/2,y=innerHeight*.22;
+  if(o3&&o3.getWorldPosition){o3.getWorldPosition(v);v.y+=h+.35;v.project(cam);if(v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1){x=(v.x*.5+.5)*innerWidth;y=(-v.y*.5+.5)*innerHeight}}
+  y-=Math.min(t,1)*26;el.style.left=x+'px';el.style.top=y+'px';el.style.opacity=t>2.2?Math.max(0,1-(t-2.2)/.6):1;bondCapRaf=requestAnimationFrame(step)};step()}
+function bondReact(k,kind,obj){const r=BOND_R[kind];if(!r)return;const b=bondGet(k);b.b=Math.max(0,Math.min(100,b.b+r.d));const c=BOND_CH.find(x=>x.k===k);bondCaption(obj,r,c?c.n:k);try{save(true)}catch(e){}}
+/* choice tone -> reaction. sarcasm lands well only once they already trust you */
+function bondTone(k,tone,obj,trust){const kind=tone==='protect'?'admired':tone==='reassure'?'liked':tone==='honest'?'liked':tone==='rude'?'hated':tone==='sarcastic'?((trust||0)>=1?'liked':'disliked'):tone;bondReact(k,kind,obj)}
+function bondHTML(){const L=BOND_CH.filter(c=>{try{return c.met()}catch(e){return false}});if(!L.length)return'';
+ return '<h4>BONDS</h4>'+L.map(c=>{const b=bondGet(c.k),v=Math.round(b.b),col=v<20?'#ff4a4a':v<40?'#ff9a3a':v<60?'#c9c9c9':v<80?'#6fe08a':'#ffd23d';
+  return '<div class="qj" style="border-left-color:'+col+'"><div class="qh"><b>'+c.n+'</b><em>'+bondLabel(v)+' · '+v+'</em></div><div style="height:8px;background:rgba(255,255,255,.14);border-radius:5px;overflow:hidden"><div style="width:'+v+'%;height:100%;background:'+col+'"></div></div>'+(b.r!==null&&b.r!==undefined?'<div style="margin-top:6px;font-size:12px;opacity:.85">♥ Romance · '+Math.round(b.r)+'</div><div style="height:6px;background:rgba(255,255,255,.14);border-radius:5px;overflow:hidden"><div style="width:'+Math.round(b.r)+'%;height:100%;background:#ff6fa8"></div></div>':'')+'</div>'}).join('')}
+(function(){const _jh=qmJournalHTML;qmJournalHTML=function(){let h=_jh();const b=bondHTML();return b?h.replace('<h4>SIDE QUESTS</h4>',b+'<h4>SIDE QUESTS</h4>'):h}})();
 
 
 /*ZFIX*/function zFix(){try{return (()=>{
@@ -3829,7 +3861,7 @@ function abandonMission(){CS.on=false;cine=false;try{P2cleanup()}catch(e){}try{s
  b.onclick=()=>{if(!armed){armed=1;b.textContent='TAP AGAIN TO ABANDON';clearTimeout(tmr);tmr=setTimeout(dis,3000);return}dis();abandonMission()};
  setInterval(()=>{const show=missionActive()&&paused;b.style.display=show?'':'none';if(!show&&armed)dis()},300)}catch(e){console.error('abandon ui',e)}})();
 /* ---- version label ---- */
-const GAME_VERSION='V 0.2.008';
+const GAME_VERSION='V 0.2.009';
 (function(){try{const m=document.getElementById('menu');if(!m)return;const v=document.createElement('div');v.id='mVer';v.textContent=GAME_VERSION;v.style.cssText='position:fixed;right:8px;bottom:4px;font:600 9px Barlow,system-ui,sans-serif;letter-spacing:.5px;color:#fff;opacity:.5;pointer-events:none;z-index:5';m.appendChild(v)}catch(e){console.error('ver',e)}})();
 /*SLOT_END*/
 
