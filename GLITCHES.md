@@ -63,3 +63,9 @@ Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29,
 
 ## V 0.2.017
 - Luke nose shrunk to a tiny block. HUD (banner, bars, buttons) hidden during dialogue/cutscenes. Quest banner compact + left-aligned in landscape so it no longer covers the fight.
+
+## V 0.2.018
+- Big Sentinels: HP 6.8 -> 15 (about 10 claw hits). Slicing: claw hits sever arms/legs at damage thresholds, kill blow often takes the head; stumps glow with sparks. Lost arm = 40% less damage (lost right arm = melee only), lost leg = slower, both = crawl, head = dead. Parts stay on the ground until the next cutscene ends, then clear.
+- Hulk phase Sentinels: scale x0.7, half HP.
+- Save slot label for early missions reads Act I - Mission 1.
+- Untested: feel/balance of tougher Sentinels; slicing visuals only checked in one screenshot.
