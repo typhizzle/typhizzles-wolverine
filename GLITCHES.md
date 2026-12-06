@@ -85,3 +85,6 @@ Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29,
 
 ## V 0.2.022
 - Deadpool: thicker neck + black collar ring, single diagonal chest strap (back straps removed so swords read clearly), black side panels run shoulders to belt and upper thighs, black shoulder caps.
+
+## V 0.2.023
+- Deadpool: removed collar; neck and head are now one continuous mask shape with a better head silhouette.
