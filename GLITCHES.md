@@ -42,3 +42,9 @@ Regression run each update: test2 (save), 7, 13, 20, 21, 22, 23, 26, 27, 28, 29,
 - Front-flip dodge now works everywhere (was Mission 7 only).
 - Hulk punches now visibly play in the rampage cutscene (pose was overwritten each frame); cars/drones fly, debris added. Boss punch hold lengthened + debris/ring.
 - Still open: narrator caption beats, Luke walk-in-place, invisible barrier sweep, Act numbering, label clamp/nose visual check.
+
+## V 0.2.013
+- Act numbering (Act I · Mission 1/2, Act II · Mission 1/2) on banners and title cards.
+- Lab/rampage/office/intruder narrator captions removed; Luke now keeps walking out of the lab (legs froze at the stop point before).
+- Barrier sweep: 443 open-world solids, 0 without a visible mesh (also after smashing props in M7). Could not reproduce the item barrier; need a screenshot/location if it recurs.
+- Waypoint label clamped on-screen (portrait tested). Luke nose reduced. Spider-Man visible from first lab shot (landscape + portrait).

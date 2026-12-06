@@ -562,7 +562,7 @@ function scWake(done){const wx=SX-6.8,XVp=XV.g;let buzz=true,hold=false;const ha
  ],()=>{hideSet();done&&done()})}
 /* ---- SCENE: Mission 2 phone call (forest + Xavier in his study) ---- */
 function scCall(done){const H0=H(-88,-24);const drones=(dt)=>{DR.forEach((d,i)=>{const a=clock.elapsedTime*.7+i*2.1;d.visible=true;d.position.set(-88+Math.cos(a)*13,H0+13+i,-24+Math.sin(a)*13)})};
- cs([{cam:[-91,H0+1.4,-28,-86,H0+12,-22],cap:'MISSION 2 — NO PLACE TO HIDE',dip:1,do:()=>{hideSet();placeP(-88,H0,-24,0,0);stand();setClaws(0);CS.up.push(drones)}},
+ cs([{cam:[-91,H0+1.4,-28,-86,H0+12,-22],cap:'ACT I · MISSION 1 — NO PLACE TO HIDE',dip:1,do:()=>{hideSet();placeP(-88,H0,-24,0,0);stand();setClaws(0);CS.up.push(drones)}},
   {cam:[-86.5,H0+2.4,-20.6,-88,H0+2.2,-24],cap:'Sentinel drones sweep the forest. Logan keeps to the trees.'}],()=>{DR.forEach(d=>d.visible=false);hideSet();resetP();done&&done()})}
 
 /* ---------- waypoint, minimap, grab-break ---------- */
@@ -606,7 +606,7 @@ function startPrologue(){S.ph='intro';clearOfficers();setSandbox(false);hideSet(
  scIntro(()=>{S.ph='walk';ST.n=0;setObj('Reach Thor’s chambers.');setWP(HX,-46,'Thor’s chambers')})}
 function stabThor(){S.ph='stab';ST.n=5;setPrm('');scStab(()=>{fade(1,900);setTimeout(()=>{$('ttl').style.opacity=1;setTimeout(()=>{$('ttl').style.opacity=0;setTimeout(()=>{S.ph='after';scAfter(()=>{S.ph='wake';scWake(()=>{startM1()})})},900)},3300)},1100)})}
 function startM1(){S.ph='';BK.on=false;{const hb=H(-86.2,-26.5);BK.g.position.set(-86.2,hb,-26.5);BK.g.rotation.set(0,.17,0);BK.g.visible=true}P.rotation.order='YXZ';P.rotation.set(0,0,0);stand();P.visible=true;hideSet();dip();clearOfficers();setSandbox(false);ST.n=6;S.st=6;S.claws=true;clawsT=1;gSlow=0;setPrm('');teleport(0,2,0,Math.PI);
- vans.forEach(v=>{v.position.z=95;v.visible=true});MK.visible=true;grabbed=0;immune=0;setWP(MK.position.x,MK.position.z,'Motorcycle');setObj('MISSION 1: FALSE ACCUSATION — Escape the Sentinel forces. Don’t kill anyone.');save(true)}
+ vans.forEach(v=>{v.position.z=95;v.visible=true});MK.visible=true;grabbed=0;immune=0;setWP(MK.position.x,MK.position.z,'Motorcycle');setObj('ACT I · MISSION 1: FALSE ACCUSATION — Escape the Sentinel forces. Don’t kill anyone.');save(true)}
 function spawnOfficers(){[[-6,21],[-3,23],[3,23],[6,21],[-1,19],[1,19],[-8.5,17.5],[8.5,17.5],[0,15.5]].forEach(a=>{const g=mkFig(a[0],a[1],{sh:0x14171c,pa:0x14171c,he:0x2a313a});g.userData.ai=1;g.userData.cd=.5;dummies.push(g)})}
 function officerKilled(){if(ST.n===9){p2Killed();return}if(ST.n!==6||ST.failing)return;ST.failing=1;cine=true;toast('Logan doesn’t have to kill them.');setTimeout(()=>{fade(1,500);setTimeout(()=>{ST.failing=0;cine=false;startM1();fade(0,700)},800)},1300)}
 function m1Done(){grabbed=0;setPrm('');clearWP();ST.n=7;MK.visible=false;setObj('');clearOfficers();startMission(2)}
@@ -619,7 +619,7 @@ function storyTick(dt){if(gSlow>0)gSlow-=dt;if(immune>0)immune-=dt;if(grabbed){g
  else if(ST.n===2){if(S.claws){ST.ct=(ST.ct||0)+dt;if(ST.ct>.95){ST.ct=0;ST.n=3;setPrm('');scStir(()=>{ST.n=4;setPrm('Attack — tap the screen (or press F)')})}}else ST.ct=0}
  else if(ST.n===6){vans.forEach(v=>{if(v.position.z>26)v.position.z=Math.max(26,v.position.z-22*dt)});
   if(!vansDone&&vans[0].position.z<=26){vansDone=true;vans.forEach(v=>vanSol.push(sol(v.userData.vx-1.3,v.userData.vx+1.3,23.2,28.8,0,2)));spawnOfficers()}
-  const L=Math.hypot(p.x-MK.position.x,p.z-MK.position.z);objT-=dt;if(objT<=0){objT=.4;setObj('MISSION 1: FALSE ACCUSATION — Run to the motorcycle ('+Math.round(L)+' m). Don’t kill anyone.')}
+  const L=Math.hypot(p.x-MK.position.x,p.z-MK.position.z);objT-=dt;if(objT<=0){objT=.4;setObj('ACT I · MISSION 1: FALSE ACCUSATION — Run to the motorcycle ('+Math.round(L)+' m). Don’t kill anyone.')}
   if(L<4.5)m1Done()}
  else if(ST.n===9)p2Tick(dt)}
 /* ======================= WILDLIFE, HUNTING, COOKING, FOOD BONUSES ======================= */
@@ -1783,11 +1783,11 @@ function lukeTick(dt){if(!P2.lukeAI||!LK.visible)return;const u=LK.userData;let 
  LK.rotation.x=u.punch>0?Math.sin(u.punch/.3*Math.PI)*.3:0;if(u.a2&&u.punch>0)u.a2.rotation.x=-Math.sin(u.punch/.3*Math.PI)*1.7}
 /* ================= MISSION 2: NO PLACE TO HIDE ================= */
 function scM2Intro(done){const H0=H(-88,-24),drones=()=>{DR.forEach((d,i)=>{const a=clock.elapsedTime*.7+i*2.1;d.visible=true;d.position.set(-88+Math.cos(a)*13,H0+13+i,-24+Math.sin(a)*13)})};
- cs([{cam:[-91,H0+1.6,-28,-86,H0+12,-22],cap:'MISSION 2 — NO PLACE TO HIDE',dip:1,do:()=>{hideSet();placeP(-88,H0,-24,.17,0);stand();setClaws(0);BK.g.visible=true;BK.g.position.set(-86.2,H0,-26.5);BK.g.rotation.set(0,.17,0);CS.up.push(drones)}},
+ cs([{cam:[-91,H0+1.6,-28,-86,H0+12,-22],cap:'ACT I · MISSION 1 — NO PLACE TO HIDE',dip:1,do:()=>{hideSet();placeP(-88,H0,-24,.17,0);stand();setClaws(0);BK.g.visible=true;BK.g.position.set(-86.2,H0,-26.5);BK.g.rotation.set(0,.17,0);CS.up.push(drones)}},
   {cam:[-86.5,H0+2.4,-20.6,-88,H0+2.2,-24],cap:'Sentinel drones sweep the forest. Logan keeps to the trees.'}],()=>{DR.forEach(d=>d.visible=false);hideSet();resetP();done&&done()})}
 function startM2(skip){clearTrees(M2.trail,3.4);clearTrees([[M2.C[0],M2.C[1]],[M2.C[0]+1,M2.C[1]+1]],8);clearTrees([[M2.K[0],M2.K[1]],[M2.K[0]+1,M2.K[1]+1]],10);
  const H0=H(-88,-24);teleport(-88,-24,H0,0);yaw=.17;faceA=.17;P.rotation.y=.17;BK.on=false;BK.g.position.set(-86.2,H0,-26.5);BK.g.rotation.set(0,.17,0);BK.g.visible=true;
- const go=()=>{P2.leg=0;setObj('MISSION 2: NO PLACE TO HIDE — Walk to the bike and tap USE, then ride down the forest trail.');setWP(M2.B[0],M2.B[1],'Trailhead');P2.retry=null};
+ const go=()=>{P2.leg=0;setObj('ACT I · MISSION 1: NO PLACE TO HIDE — Walk to the bike and tap USE, then ride down the forest trail.');setWP(M2.B[0],M2.B[1],'Trailhead');P2.retry=null};
  if(skip)go();else scM2Intro(go)}
 function spawnCamp(){const [kx,kz]=M2.K;[[-5,3],[1,5],[-3,-5],[4,-3]].forEach(a=>{const o=mkOff(kx+a[0],kz+a[1]);o.rotation.y=Math.atan2(-a[0],-a[1]);o.userData.chase=0})}
 function startCampFight(){P2.leg=4;P2.nokill=true;clearWP();hint('');setObj('Sentinel patrol! Knock them out. Retract your claws (CLAWS) so nobody dies.');clearOfficers();P2.off=[];spawnCamp();P2.off.forEach(o=>o.userData.chase=1);
@@ -1813,9 +1813,9 @@ function startM3(){const p0=P.position.clone();yaw=0;faceA=0;P.rotation.y=0;try{
  const c=P2.civ;c.visible=true;c.rotation.set(0,Math.PI,0);figAt(c,NYX+.3,22.5,Math.PI);c.userData.fled=0;
  [[-2.4,26],[2.8,25.5],[-3,20.5],[3.2,20]].forEach(a=>{const o=mkOff(NYX+a[0],a[1]);o.rotation.y=Math.atan2(NYX+.3-o.position.x,22.5-o.position.z)});
  P2.retry=null;
- cs([...m3Ride(p0),{cam:[NYX+12,24,112,NYX,4,40],cap:'MISSION 3 — A FRIEND IN NEED',dip:1,do:()=>{placeP(NYX,0,92,0,0);stand();setClaws(0)}},
+ cs([...m3Ride(p0),{cam:[NYX+12,24,112,NYX,4,40],cap:'ACT I · MISSION 1 — A FRIEND IN NEED',dip:1,do:()=>{placeP(NYX,0,92,0,0);stand();setClaws(0)}},
   {cam:[NYX+8,16,104,NYX,3,30],cap:'NEW YORK CITY. Sentinel enforcement units have set up checkpoints across Manhattan.'},
-  {cam:[NYX+1.2,4.4,100,NYX,2.6,62],dur:2.4}],()=>{resetP();setObj('MISSION 3: A FRIEND IN NEED — Find out what the Sentinels are doing at the checkpoint ahead.');setWP(NYX,22,'Checkpoint')})}
+  {cam:[NYX+1.2,4.4,100,NYX,2.6,62],dur:2.4}],()=>{resetP();setObj('ACT I · MISSION 1: A FRIEND IN NEED — Find out what the Sentinels are doing at the checkpoint ahead.');setWP(NYX,22,'Checkpoint')})}
 function scCheckpoint(done){const c=P2.civ,cp=c.position;
  cs([{cam:[NYX+9,3.6,36,NYX,2,22],cap:'A Sentinel squad has a mutant civilian cornered.',dip:0},
   {cam:[NYX-5.5,3,29,NYX+.3,2,22.5],dur:2.2,do:()=>{c.rotation.z=0}}],()=>{done&&done()})}
@@ -1839,13 +1839,13 @@ function startM4(){clearTrees([],1);teleport(NYX,30,0,0);yaw=0;faceA=0;P.rotatio
  if(!P2.tr){P2.tr=mkVan();P2.tr.scale.set(1.35,1.35,1.8);scene.add(P2.tr)}P2.tr.visible=false;P2.trSol=null;
  const lp=P.position,k=l.position,cL=()=>shot(k,lp,{back:2.4,side:-1.1,th:2.6}),cG=()=>shot(lp,k,{back:2.6,side:1.1,th:3.0}),K=t=>({cam:cL(),say:['LUKE',t],talk:'luke'}),Lg=t=>({cam:cG(),say:['LOGAN',t]});
  const tr=P2.tr;let tz=96,tvT=0;const offs=[],OT=[[-3,53],[-1,56],[1,53],[3,56],[0,50]],cW=[NYX+1.7,4.2,21,NYX+.8,2.5,60];const drive=dt=>{if(!tr.visible)return;if(tvT<3.2){tvT+=dt;const k=Math.min(1,tvT/3.2);tz=58+38*(1-k)*(1-k);tr.position.set(NYX,0,tz)}},outW=dt=>{offs.forEach((o,i)=>{if(!o.userData.arr)o.userData.arr=walkFig(o,NYX+OT[i][0],OT[i][1],3.6,dt)})},WW=(sp,t)=>({cam:cW,say:[sp,t],talk:sp==='LUKE'?'luke':null});
- cs([{cam:cG(),cap:'MISSION 4 — THE WRONG SIDE',dip:1,do:()=>{placeP(NYX,0,30,0,0);stand();setClaws(0)}},
+ cs([{cam:cG(),cap:'ACT I · MISSION 2 — THE WRONG SIDE',dip:1,do:()=>{placeP(NYX,0,30,0,0);stand();setClaws(0)}},
   K('“Word is the Avengers are working with the authorities to track you down. They asked me to help.”'),Lg('“And?”'),K('“I told them no.”'),
   {cam:[NYX+6.5,2.7,38,NYX,2.3,80],dur:3.8,do:()=>{facePlayer(NYX,61);LK.rotation.y=0;tr.visible=true;tvT=0;tz=96;tr.position.set(NYX,0,96);tr.rotation.y=0;CS.up.push(drive)}},
   {cam:[NYX+6.2,3.0,40,NYX-.4,2.2,57],cap:'A Sentinel transport screeches to a halt. Officers pile out.',do:()=>{OT.forEach((a,i)=>{const o=mkOff(NYX+(i%2?1.9:-1.9),57+(i-2)*.7);o.userData.chase=0;offs.push(o)});CS.up.push(outW)}},
   WW('LUKE','“You always this popular?”'),WW('LOGAN','“Usually more.”'),WW('LUKE','“I can see why.”')],()=>{resetP();yaw=Math.PI;tz=58;tr.position.set(NYX,0,58);P2.trSol=sol(NYX-1.5,NYX+1.5,tz-4.8,tz+4.8,0,3.2);P2.trSol.nc=1;
    offs.forEach((o,i)=>{figAt(o,NYX+OT[i][0],OT[i][1],Math.PI);o.userData.chase=1});P2.leg=1;P2.lukeAI=true;P2.nokill=true;
-   setObj('MISSION 4: THE WRONG SIDE — Fight with Luke. Retract your claws (CLAWS) so nobody dies.');
+   setObj('ACT I · MISSION 2: THE WRONG SIDE — Fight with Luke. Retract your claws (CLAWS) so nobody dies.');
    P2.retry=()=>{clearOfficers();P2.off=[];[[-3,53],[-1,56],[1,53],[3,56],[0,50]].forEach(a=>{const o=mkOff(NYX+a[0],a[1]);o.userData.chase=1});teleport(NYX,30,0,0);figAt(LK,NYX+3.4,30.5,-Math.PI/2);S.claws=false;clawsT=0}})}
 function m4Tick(dt){if(P2.leg===1&&allDown()){P2.leg=2;P2.nokill=false;P2.lukeAI=false;P2.retry=null;setObj('');scM4After(()=>{S.luke=true;fade(1,700);setTimeout(()=>startMission(5),900)})}}
 function scM4After(done){const lp=P.position.clone(),l=LK;l.rotation.x=0;const kt=new V3(lp.x+3.2,0,lp.z+1.2);let arr=false;
@@ -1855,8 +1855,8 @@ function scM4After(done){const lp=P.position.clone(),l=LK;l.rotation.x=0;const k
   {cam:cG(),cap:'Luke Cage is now a contact. Tap LUKE (or press L) to call him for information.'}],()=>{done&&done()})}
 /* ================= MISSION 5: THE SCHOOL ================= */
 function startM5(){hideSet();XV.g.visible=true;XV.g.position.set(SX+1.8,0,-2.6);XV.g.rotation.y=Math.PI/2;teleport(SX+13.5,2.6,0,0);yaw=Math.PI/2;faceA=Math.PI/2;P.rotation.y=Math.PI/2;
- cs([{cam:[SX+14,3.6,5.2,SX+8,1.6,0],cap:'MISSION 5 — THE SCHOOL',dip:1,do:()=>{placeP(SX+13.5,0,2.6,Math.PI/2,0);stand();setClaws(0);XV.g.visible=true}},
-  {cam:[SX+10,2.8,.5,SX+2,1.8,-2.6],cap:'Xavier’s School for Gifted Youngsters. Logan returns home.'}],()=>{resetP();XV.g.visible=true;setObj('MISSION 5: THE SCHOOL — Go to Xavier’s study.');setWP(SX+4.8,-2.6,'Xavier')})}
+ cs([{cam:[SX+14,3.6,5.2,SX+8,1.6,0],cap:'ACT I · MISSION 2 — THE SCHOOL',dip:1,do:()=>{placeP(SX+13.5,0,2.6,Math.PI/2,0);stand();setClaws(0);XV.g.visible=true}},
+  {cam:[SX+10,2.8,.5,SX+2,1.8,-2.6],cap:'Xavier’s School for Gifted Youngsters. Logan returns home.'}],()=>{resetP();XV.g.visible=true;setObj('ACT I · MISSION 2: THE SCHOOL — Go to Xavier’s study.');setWP(SX+4.8,-2.6,'Xavier')})}
 function m5Tick(dt){const p=P.position;if(P2.leg===0&&Math.hypot(p.x-(SX+4.8),p.z+2.6)<3.4){P2.leg=1;clearWP();setObj('');scM5(endPhase2)}}
 function scM5(done){const XVp=XV.g;
  cs([{cam:[SX+7.5,2.9,-.6,SX+1.8,2.05,-2.6],dur:1.4,do:()=>{placeP(SX+4.6,0,-2.6,Math.PI/2,0);stand();setClaws(0);XVp.visible=true;XVp.position.set(SX+1.8,0,-2.6);XVp.rotation.y=Math.PI/2}}].concat([
@@ -2040,7 +2040,7 @@ function setObj(t){if(!QM_ON)return setObj0(t);const q=qmQ();q.main.obj=t||'';if
 function setWP(x,z,label){if(!QM_ON)return setWP0(x,z,label);const q=qmQ();q.main.wp=[x,z,label||''];if(q.trk==='main')qmApply()}
 function clearWP(){if(!QM_ON)return clearWP0();const q=qmQ();q.main.wp=null;if(q.trk==='main')qmApply()}
 function qmParse(t){t=t||'';const m=/^(MISSION \d+: [^—–]+?)\s*[—–]\s*([\s\S]*)$/.exec(t);return m?[m[1],m[2]]:['',t]}
-function qmMainName(){const st=S.st===undefined?8:S.st;if(st>=13&&S.m7===1)return'MISSION 7';if(st>=13&&S.m6===1)return'MISSION 6';return st>=13||st===8?'ACT ONE':st>=9?'MISSION '+(st-7):st>=6?'MISSION 1':'PROLOGUE'}
+function qmMainName(){const st=S.st===undefined?8:S.st;if(st>=13&&S.m7===1)return'ACT II · MISSION 2';if(st>=13&&S.m6===1)return'ACT II · MISSION 1';return st>=13||st===8?'ACT ONE':st>=9?'MISSION '+(st-7):st>=6?'ACT I · MISSION 1':'PROLOGUE'}
 function qmMainLine(){const st=S.st===undefined?8:S.st,N=['','FALSE ACCUSATION','NO PLACE TO HIDE','A FRIEND IN NEED','THE WRONG SIDE','THE SCHOOL'];
  if(st>=13&&S.m7===1)return'Act Two — The Green Giant';if(st>=13&&S.m7===2)return'Act Two — mission 7 complete. The next mission is still to come.';if(st>=13&&S.m6===1)return'Act Two — Friendly Neighborhood';if(st>=13&&S.m6===2)return'Act Two — mission 6 complete. Mission 7 is waiting at the front path.';if(st>=13)return'Act One complete. Westchester is open to explore.';if(st===8)return'Free roam. No main objective is active.';if(st>=9)return'Act One — mission '+(st-7)+' of 5: '+N[st-7];if(st>=6)return'Act One — mission 1 of 5: '+N[1];return'Prologue'}
 /* ---- HUD + waypoint: only the tracked quest owns them ---- */
@@ -2849,7 +2849,7 @@ function spyStage(sp){spyMk();spyClear();const g=SPM.g;g.visible=true;g.position
 function spyFightStart(fresh){spyMk();spClearRem();SPM.on=true;SPM.g.visible=true;SPM.hp=SPM.max;SPM.cd={s:0,t:2,h:3,m:0,p:6};SPM.proj=null;SPM.traps.forEach(t=>{t.life=0;t.m.visible=false});SPM.crates.forEach(c=>{c.st=0;c.m.visible=true;c.m.position.set(c.hx,.48,c.hz)});
  SPM.g.userData.stun=0;SPM.bar.style.display='block';SPM.bf.style.width='100%';PV.hp=PV.max;grabbed=0;grabber=null;setPrm('');
  if(!fresh){SPM.g.position.set(NYX,0,30)}spGo(fresh?'shoot':'idle');SPM.think=.7;
- setObj('MISSION 6: FRIENDLY NEIGHBORHOOD — Beat Spider-Man without killing him. Claws in to fight. Claws out to cut webs.');
+ setObj('ACT II · MISSION 1: FRIENDLY NEIGHBORHOOD — Beat Spider-Man without killing him. Claws in to fight. Claws out to cut webs.');
  P2.retry=()=>{teleport(NYX,44,0,0);yaw=0;faceA=0;P.rotation.y=0;S.claws=false;clawsT=0;claws.forEach(c=>c.scale.y=.001);spyFightStart(false)}}
 /* ---- damage ---- */
 function spHurtP(d){if(P2.busy||PV.hp<=0)return;PV.hp-=d*(1-BON.resist);PV.hit=0;const p=P.position;qSpark(p.x,p.y+1.2,p.z,5,['white','yellow'],3,.3);
@@ -2954,7 +2954,7 @@ function spyTick(dt){
  SPM.dt=dt;
  /* the gate in Westchester that starts Mission 6 */
  if(started&&!paused&&qmFree()&&S.st>=13&&!S.m6&&!CS.on&&!cine&&!uiOpen&&P.position.x<1000&&!(typeof MS!=='undefined'&&MS.in)){
-  SPM.offerT+=dt;if(!SPM.offered&&SPM.offerT>12&&!qmQ().main.obj){SPM.offered=true;setObj('MISSION 6: FRIENDLY NEIGHBORHOOD — Go to the front gate and tap START MISSION.');setWP(SPG.x,SPG.z,'Ride to Manhattan')}
+  SPM.offerT+=dt;if(!SPM.offered&&SPM.offerT>12&&!qmQ().main.obj){SPM.offered=true;setObj('ACT II · MISSION 1: FRIENDLY NEIGHBORHOOD — Go to the front gate and tap START MISSION.');setWP(SPG.x,SPG.z,'Ride to Manhattan')}
 }
 
  if(S.m6===2){if(S.spyMsg===undefined)S.spyMsg=S.spy?2:0;
@@ -2975,9 +2975,9 @@ function startM6(skip){
  ride[1].say=['LOGAN','“Then that’s where I’m going.”'];
  ride[2].say=['XAVIER','“Be careful. The whole city is looking for you. Not everyone out there will want to hear your side.”'];
  ride[3].say=['XAVIER','“And try not to hurt anyone who doesn’t deserve it.”'];
- cs([...ride,{cam:[NYX+12,24,112,NYX,4,40],cap:'MISSION 6 — FRIENDLY NEIGHBORHOOD',dip:1,do:()=>{placeP(NYX,0,92,0,0);stand();setClaws(0)}},
+ cs([...ride,{cam:[NYX+12,24,112,NYX,4,40],cap:'ACT II · MISSION 1 — FRIENDLY NEIGHBORHOOD',dip:1,do:()=>{placeP(NYX,0,92,0,0);stand();setClaws(0)}},
   {cam:[NYX+8,16,104,NYX,3,30],cap:'MANHATTAN. A Sentinel sweep is underway. Something is happening on the avenue ahead.'},
-  {cam:[NYX+1.2,4.4,100,NYX,2.6,62],dur:2.4}],()=>{resetP();P2.leg=0;setObj('MISSION 6: FRIENDLY NEIGHBORHOOD — Head up the avenue and find the Sentinel operation.');setWP(SPA.x,SPA.z+8,'Sentinel operation')})}
+  {cam:[NYX+1.2,4.4,100,NYX,2.6,62],dur:2.4}],()=>{resetP();P2.leg=0;setObj('ACT II · MISSION 1: FRIENDLY NEIGHBORHOOD — Head up the avenue and find the Sentinel operation.');setWP(SPA.x,SPA.z+8,'Sentinel operation')})}
 function m6Tick(dt){const p=P.position;
  if(P2.leg===0){if(!CS.on&&!cine&&Math.hypot(p.x-SPA.x,p.z-(SPA.z+8))<30){P2.leg=1;clearWP();scM6Intro(()=>{P2.leg=2;spyFightStart(true)})}}
  else if(P2.leg===2){if(SPM.st==='down'&&!CS.on&&!cine&&!P2.busy){P2.leg=3;P2.retry=null;SPM.bar.style.display='none';setObj('');scM6After(()=>{fade(1,800);setTimeout(endM6,900)})}}}
@@ -3454,7 +3454,7 @@ function scLab(done){const L=labMk();labReset();L.g.visible=true;brMk();hkMk();s
  let tf=0;
  CSBrAnim=(dt)=>{const t=clock.elapsedTime;if(BRU&&BRU.g.visible){xmFaceTick(BRU,dt)}labTick(dt);SPM.n&&spyAnim(dt);m7FxTick(dt);M7.fxl&&qjFxTick(dt)};
  const shakeBruce=(k)=>{if(BRU.g.visible&&!HK.root.visible)BRU.g.position.x=bx+Math.sin(clock.elapsedTime*50)*.02*k};
- cs([{cam:[LBX+.6,3.0,7.6,LBX+.6,2.0,-.5],cap:'A research lab. Luke Cage is trying to talk Bruce Banner down.',dip:1,do:place,u:()=>{}},
+ cs([{cam:[LBX+.6,3.0,7.6,LBX+.6,2.0,-.5],dur:1.4,dip:1,do:place,u:()=>{}},
   lT('“Look, Bruce. I’ve been around the guy. I’ve fought alongside him. I’ve watched him get angry enough to tear somebody apart, and he still chose to hold back.”'),
   bT('“That doesn’t mean he didn’t kill Thor.”'),
   lT('“I’m telling you, I don’t think he did it.”'),
@@ -3482,8 +3482,8 @@ function scLab(done){const L=labMk();labReset();L.g.visible=true;brMk();hkMk();s
   {cam:[sx+3.0,2.3,sz+3.4,sx,1.9,sz],say:['SPIDER-MAN','“I’ll go warn the X-Men!”'],do:()=>{M7.sw=1}},
   {cam:[lx-2.6,2.4,LZ+2.4,lx,2.4,LZ],say:['LUKE CAGE','“Wait! There are aerial Sentinel drones outside. If Banner sees those things, he’ll probably start jumping after them and take half the neighborhood with him.”'],do:()=>{M7.sw=0}},
   {cam:[sx+3.0,2.3,sz+3.4,sx,1.9,sz],say:['SPIDER-MAN','“Right. I’ll handle the flying murder machines. You get to the mansion!”']},
-  {cam:[LBX+2,2.8,7.4,LBX+6,1.8,.5],dur:3.2,do:()=>{M7.sw=2},u:(dt,t)=>{const s=SPM.g.position,l=LK.position;if(M7.sw===2){const w=(o,tx,tz,sp)=>{const dx=tx-o.position.x,dz=tz-o.position.z,L=Math.hypot(dx,dz);if(L>.2){o.position.x+=dx/L*sp*dt;o.position.z+=dz/L*sp*dt;return Math.atan2(dx,dz)}return null};
-     const a=w(SPM.g,LBX+13,4.2,6.5);if(a!==null){SPM.h=a;SPM.n.mv=6;SPM.pose=''}const b=w(LK,LBX+13,LZ+.5,5.5);if(b!==null){LK.rotation.y=b;walkFig(LK,LK.position.x+Math.sin(b),LK.position.z+Math.cos(b),5.5,dt)}}}}
+  {cam:[LBX+2,2.8,7.4,LBX+8,1.8,.5],dur:4.4,do:()=>{M7.sw=2},u:(dt,t)=>{const s=SPM.g.position,l=LK.position;if(M7.sw===2){const w=(o,tx,tz,sp)=>{const dx=tx-o.position.x,dz=tz-o.position.z,L=Math.hypot(dx,dz);if(L>.2){o.position.x+=dx/L*sp*dt;o.position.z+=dz/L*sp*dt;return Math.atan2(dx,dz)}return null};
+     const a=w(SPM.g,LBX+19,4.2,6.0);if(a!==null){SPM.h=a;SPM.n.mv=6;SPM.pose=''}walkFig(LK,LBX+19,LZ+.5,5.2,dt)}}}
  ],()=>{CSBrAnim=null;LAB.g.visible=false;if(BRU)BRU.g.visible=false;HK.root.visible=false;SPM.g.visible=false;LK.visible=false;M7.safe=0;P.visible=true;done&&done()});
  CS.up.push((dt,t)=>{if(CSBrAnim)CSBrAnim(dt)})}
 let CSBrAnim=null;
@@ -3495,7 +3495,7 @@ function scJourney(done){hkMk();spyMk();brMk();m7FxInit();hideSet();const jc=[];
  const HRZ=(z)=>HK.root.position.set(NYX+Math.sin(z*.07)*1.4,0,z);
  const cams=[[NYX+11,5,118,NYX,3,106],[NYX-12,6,84,NYX,3,76],[NYX+13,7,56,NYX,3,48],[NYX-8,5,36,NYX,6,28]];
  const jk=()=>{};
- cs([{cam:cams[0],cap:'Hulk tears through Manhattan toward the X-Mansion.',dip:1,do:()=>{HK.on=0;hkShow(0);HK.root.visible=true;run.z=134;HRZ(run.z);HK.root.rotation.y=Math.PI;HK.pose='charge';HK.mvs=16;
+ cs([{cam:cams[0],dur:.6,dip:1,do:()=>{HK.on=0;hkShow(0);HK.root.visible=true;run.z=134;HRZ(run.z);HK.root.rotation.y=Math.PI;HK.pose='charge';HK.mvs=16;
     CARS.forEach((c,i)=>{const g=m7Car(c[2]);g.position.set(NYX+c[0],0,c[1]);g.rotation.y=Math.PI/2*(i%2)+(i%2?0:0);scene.add(g);const p={g,x:NYX+c[0],z:c[1],r:2.4,dead:0,fly:null,hx:0,hz:0,ry:0};jc.push(p)});
     drs.forEach((d,i)=>{d.g.visible=true;d.st='cd';d.u=i;scene.add(d.g);d.t=0;d.vx=0;d.vy=0;d.vz=0});HK.drG=true;M7.jt=0;M7.jk=[0,0,0,0,0]},end:()=>{}},
   {cam:cams[0],dur:4.6,u:(dt,t)=>jrnTick(dt,t,cams,0)},
@@ -3536,7 +3536,7 @@ function scOffice(done){const O=offMk();O.g.visible=true;offFeed(0,0);hideSet();
  const tick=(dt,t)=>{offFeed(al,clock.elapsedTime);if(al){O.red.intensity=2+2*Math.sin(clock.elapsedTime*7);$('alarm').style.display='block';ALM.intensity=1.6+1.4*Math.sin(clock.elapsedTime*7);bt-=dt;if(bt<=0){bt=.9;m7Beep()}}else{O.red.intensity=0}
   qjFxTick(dt)};
  const X=(t,cam)=>({cam:cam||camX,say:['XAVIER',t],talk:'xav'}),W=(t,cam)=>({cam:cam||camW,say:['LOGAN',t]}),L=(t)=>({cam:camL,say:['LUKE CAGE',t]});
- cs([{cam:camSc,cap:'The X-Mansion. Professor Xavier’s office. Luke Cage arrived ahead of Logan.',dip:1,do:()=>{al=0;P.visible=true;placeP(OFX-2.0,0,1.0,-.64,0);stand();setClaws(0);LK.visible=true;LK.position.set(lx,0,.2);LK.rotation.set(0,-2.14,0);xv.visible=true;xv.position.set(OFX+.1,0,-1.8);xv.rotation.y=0;}},
+ cs([{cam:camSc,dur:1.2,dip:1,do:()=>{al=0;P.visible=true;placeP(OFX-2.0,0,1.0,-.64,0);stand();setClaws(0);LK.visible=true;LK.position.set(lx,0,.2);LK.rotation.set(0,-2.14,0);xv.visible=true;xv.position.set(OFX+.1,0,-1.8);xv.rotation.y=0;}},
   W('“Charles. We need to talk. The Avengers are coming. All of them, probably.”'),
   X('“Yes. I’m aware, Logan. Mr. Cage has already informed me.”'),
   W('“Good. Then you know this place could be next.”'),
@@ -3545,7 +3545,7 @@ function scOffice(done){const O=offMk();O.g.visible=true;offFeed(0,0);hideSet();
   W('“I’m not hiding in here.”'),
   X('“Logan, I strongly advise against—”'),
   {cam:camSc,dur:3.2,do:()=>{al=1;bt=0;M7.bpt=0},u:()=>{}},
-  {cam:[OFX+.2,3.2,3.2,OFX,4.0,-8],cap:'INTRUDER ALERT — The security monitor is beeping. Exterior cameras show Sentinels advancing on the property.'},
+  {cam:[OFX+.2,3.2,3.2,OFX,4.0,-8],dur:3.0,do:()=>{try{m7Ban('INTRUDER ALERT',2400)}catch(e){}}},
   X('“Sentinels. They’re approaching the front grounds.”'),
   W('“Looks like they found us.”'),
   X('“Everyone stays inside. Jean, Storm, Cyclops, Beast—keep the others away from the entrance.”'),
@@ -3565,8 +3565,8 @@ function m7Clean(full){M7.bw=null;WV.run=0;WV.q=[];WV.done=null;SNT.forEach(s=>{
  if(full){M7F.deb.forEach(d=>{d.m.visible=false});M7F.cr.forEach(c=>c.visible=false);M7F.rg.forEach(r=>{r.on=0;r.m.visible=false});M7F.bolts.forEach(b=>{b.l=0;b.m.visible=false});M7F.props.forEach(p=>{p.g.visible=false});M7F.mast.forEach(m=>m.g.visible=false);
   if(LAB)LAB.g.visible=false;if(OFC)OFC.g.visible=false;if(BRU)BRU.g.visible=false;M7.on=0;M7.ph='';$('alarm').style.display='none';try{ALM.intensity=0}catch(e){}}
  M7.safe=0;M7.trans=0;M7K.t=0;DG.t=0;try{body.rotation.x=0}catch(e){}}
-function m7Obj(){if(M7.ph==='waves'||M7.ph==='arrive')setObj('MISSION 7: THE GREEN GIANT — Hold the grounds. Claws out. Sentinels destroyed: '+Math.min(M7.kills,16)+' / 16');
- else if(M7.ph==='boss')setObj('MISSION 7: THE GREEN GIANT — Stop the Hulk. Dodge his big attacks and strike when he is open.')}
+function m7Obj(){if(M7.ph==='waves'||M7.ph==='arrive')setObj('ACT II · MISSION 2: THE GREEN GIANT — Hold the grounds. Claws out. Sentinels destroyed: '+Math.min(M7.kills,16)+' / 16');
+ else if(M7.ph==='boss')setObj('ACT II · MISSION 2: THE GREEN GIANT — Stop the Hulk. Dodge his big attacks and strike when he is open.')}
 function startM7(){m7Init();S.st=13;S.m7=1;P2.m=7;P2.leg=0;ST.n=9;M7.on=1;M7.ph='';M7.safe=0;M7.trans=0;try{setLoc('Xavier’s School, Westchester')}catch(e){}clearWP();setObj('');
  const ck=S.m7ck||0;m7Clean(false);
  if(ck===0){P2.retry=null;scLab(()=>{S.m7ck=0;fade(1,0);scJourney(()=>{scOffice(()=>{m7Waves()})})})}
@@ -3648,7 +3648,7 @@ function m7Takedown(){M7.ph='cut';M7.trans=1;m7Clean(false);hkShow(2);HK.root.vi
  const wolf=(x,z,ry)=>{placeP(x,H(x,z),z,ry,0);stand()};
  const cam={wide:[12.5,4.2,20.5,0,3.0,26],front:[3.4,2.3,15.5,0,3.0,25],feet:[3.0,1.4,19.2,0,.9,24.4],face:[-3.4,3.0,20.5,0,3.3,24.6],low:[7.5,1.6,22.0,0,1.0,27],lie:[-5.5,3.8,21,0,.8,28.5]};
  const bruceSet=(a)=>{bb.g.visible=a>0;m7Fade(bb.g,a)};
- cs([{cam:cam.wide,cap:'Hulk is spent. He sways on his feet, then drops to one knee.',dip:1,do:()=>{wolf(-2.4,H(0,16),Math.PI);Math.sin;P.position.set(-2.4,H(-2.4,16.5),16.5);P.rotation.y=Math.PI;setClaws(1);LK.visible=true;LK.position.set(3.2,H(3.2,17),17);LK.rotation.set(0,Math.PI,0);LKS.down=0;LK.userData.l1.rotation.x=0;LK.userData.l2.rotation.x=0},u:(dt)=>{hkAnim(dt);m7FxTick(dt)}},
+ cs([{cam:cam.wide,dur:1.2,dip:1,do:()=>{wolf(-2.4,H(0,16),Math.PI);Math.sin;P.position.set(-2.4,H(-2.4,16.5),16.5);P.rotation.y=Math.PI;setClaws(1);LK.visible=true;LK.position.set(3.2,H(3.2,17),17);LK.rotation.set(0,Math.PI,0);LKS.down=0;LK.userData.l1.rotation.x=0;LK.userData.l2.rotation.x=0},u:(dt)=>{hkAnim(dt);m7FxTick(dt)}},
   {cam:cam.wide,dur:2.2,do:()=>{HK.pose='kneel';HK.rate=3.5},u:(dt,t)=>{hkAnim(dt);m7FxTick(dt);walkFig(LK,2.6,20.2,3.2,dt);P.position.z=Math.min(21.5,P.position.z+dt*2.6);legs.forEach((l,i)=>l.rotation.x=Math.sin(clock.elapsedTime*9+i*3.14)*.5)}},
   {cam:cam.front,dur:2.3,do:()=>{HK.pose='rise';HKP.rise=HKP.rise||{a1:.35,a2:.35,lean:.34,drop:.8,l1:-.9,l2:.05};HK.pose='rise';HK.rate=3},u:(dt,t)=>{hkAnim(dt);m7FxTick(dt);qjFxTick(dt);const k=sstep((t-.7)/.7);P.position.z=lerp(21.5,23.7,k);P.position.x=lerp(-2.4,-.1,k);P.rotation.y=Math.PI;body.rotation.x=.95*k;arms[0].rotation.x=arms[1].rotation.x=-.5-.4*k;legs[0].rotation.x=legs[1].rotation.x=-.6*k;
     if(t>1.4&&!stab){stab=1;marks();qSpark(0,.5,24.1,26,['yellow','white','dust'],8,.6);m7Shake(.9);HK.pose='stunned';HK.rate=14;LK.visible=true}}},
@@ -3664,7 +3664,7 @@ function m7Takedown(){M7.ph='cut';M7.trans=1;m7Clean(false);hkShow(2);HK.root.vi
   {cam:cam.lie,say:['LUKE CAGE','“Well… that was fun.”'],do:()=>{HK.root.visible=false;bruceSet(1)}},
   {cam:cam.lie,say:['LOGAN','“You and I have different definitions of fun.”']},
   {cam:cam.lie,say:['LUKE CAGE','“He’s still breathing.”'],do:()=>{LK.rotation.y=Math.atan2(R.x-LK.position.x,28-LK.position.z)}},
-  {cam:[-2.0,2.4,19.8,-1,2.0,40],dur:3.0,cap:'Wolverine looks up. Somewhere past the treeline: the sound of web-swinging.',do:()=>{P.rotation.y=0}}
+  {cam:[-2.0,2.4,19.8,-1,2.0,40],dur:3.0,do:()=>{P.rotation.y=0}}
  ],()=>{m7Spider()});
  CS.up.push(()=>{});}
 
@@ -3727,7 +3727,7 @@ function brMsgRow(){if(!(S.brMsg>=1))return;const l=document.getElementById('phl
 CONTACTS.push({n:'Bruce Banner',sp:'BRUCE BANNER',ok:()=>S.m7===2,say:['“Logan. I’m doing better. Still keeping the big guy on a short leash.”','“If you need a scientist, I’m around. If you need the other guy… let’s hope you don’t.”'],no:['“Not yet, Logan. I need more time before I’m anywhere near a fight.”','“Give me a little while. The other guy and I are still talking things over.”']});
 /* ---- free-roam hooks: the gate that starts the mission, Bruce's text ---- */
 function m7FreeTick(dt){if(!M7.on||CS.on||M7.ph==="cut")dodgeTick(CS.on&&DG.t>0?DG.t+1:dt);
- if(started&&!paused&&qmFree()&&S.st>=13&&S.m6===2&&!S.m7&&!CS.on&&!cine&&!uiOpen&&P.position.x<1000&&!(typeof MS!=='undefined'&&MS.in)){M7.offT=(M7.offT||0)+dt;if(!M7.offered&&M7.offT>14&&!qmQ().main.obj){M7.offered=true;setObj('MISSION 7: THE GREEN GIANT — Walk to the front path and tap START MISSION.');setWP(M7G.x,M7G.z,'Mission 7')}}
+ if(started&&!paused&&qmFree()&&S.st>=13&&S.m6===2&&!S.m7&&!CS.on&&!cine&&!uiOpen&&P.position.x<1000&&!(typeof MS!=='undefined'&&MS.in)){M7.offT=(M7.offT||0)+dt;if(!M7.offered&&M7.offT>14&&!qmQ().main.obj){M7.offered=true;setObj('ACT II · MISSION 2: THE GREEN GIANT — Walk to the front path and tap START MISSION.');setWP(M7G.x,M7G.z,'Mission 7')}}
  if(S.m7===2){if(S.brMsg===undefined)S.brMsg=0;if(S.brMsg===0&&started&&!paused&&qmFree()&&!CS.on&&!cine&&!uiOpen&&P.position.x<1000){M7.brT=(M7.brT||0)+dt;if(M7.brT>40)brMsgDeliver()}}}
 /* ---- the per-frame mission tick ---- */
 function m7Tick(dt){if(!M7.on||CS.on)return;m7LukeTick(dt);m7KnockTick(dt);dodgeTick(dt);m7FxTick(dt);m7PropsTick(dt);
@@ -3891,7 +3891,7 @@ function abandonMission(){CS.on=false;cine=false;try{P2cleanup()}catch(e){}try{s
  b.onclick=()=>{if(!armed){armed=1;b.textContent='TAP AGAIN TO ABANDON';clearTimeout(tmr);tmr=setTimeout(dis,3000);return}dis();abandonMission()};
  setInterval(()=>{const show=missionActive()&&paused;b.style.display=show?'':'none';if(!show&&armed)dis()},300)}catch(e){console.error('abandon ui',e)}})();
 /* ---- version label ---- */
-const GAME_VERSION='V 0.2.012';
+const GAME_VERSION='V 0.2.013';
 (function(){try{const m=document.getElementById('menu');if(!m)return;const v=document.createElement('div');v.id='mVer';v.textContent=GAME_VERSION;v.style.cssText='position:fixed;right:8px;bottom:4px;font:600 9px Barlow,system-ui,sans-serif;letter-spacing:.5px;color:#fff;opacity:.5;pointer-events:none;z-index:5';m.appendChild(v)}catch(e){console.error('ver',e)}})();
 /*SLOT_END*/
 
